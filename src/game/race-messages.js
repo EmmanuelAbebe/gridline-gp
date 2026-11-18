@@ -6,6 +6,7 @@ import { SIM } from '../sim/index.js';
 import { fmtTime } from './util.js';
 
 const { EV, LIMITS } = SIM;
+const PENALTY_WHY = { limits: 'track limits', gain: 'a big gain off the track', place: 'a place not given back', speeding: 'pit lane speeding' };
 const DAMAGE = {
   wing: 'Front wing damage: you will have understeer. Box for a new nose.',
   floor: 'Floor damage, we are losing downforce. We can fix it in the pits.',
@@ -20,10 +21,19 @@ export const EVENT_MESSAGES = {
     if (race.fastestBy === c && c.events.some(f => f.type === EV.FASTEST)) return { toast: 'Fastest lap  ' + fmtTime(e.time), kind: 'purple' };
     return { toast: lap };
   },
-  // track limits: a cut invalidates the lap; past the warnings each cut is a time penalty (SIM.LIMITS)
-  [EV.CUT]: (e, c) => c.cuts <= LIMITS.warnings
-    ? { toast: `Track limits${e.wide ? ' (ran wide)' : ''}  warning ${c.cuts}/${LIMITS.warnings}  ·  lap invalid`, kind: 'warn', secs: 3 } : null,
-  [EV.PENALTY]: e => ({ toast: `+${e.seconds} s penalty  ·  track limits  (total +${e.total} s)`, kind: 'warn', secs: 3.5 }),
+  // track limits (SIM limits.js, LIMITS): an off with an advantage deletes the lap and, in a race, is a strike: the
+  // flagAt-th the black-and-white flag, each one after it a time penalty; an off that cost time counts for nothing
+  [EV.CUT]: e => {
+    const gain = e.gain >= 0.05 ? `gained ${e.gain.toFixed(1)} s` : 'no time lost';
+    if (!e.race) return { toast: `Track limits  ·  ${gain}  ·  lap deleted`, kind: 'warn', secs: 3 };
+    if (e.strike >= LIMITS.flagAt) return null;               // (the flag or the penalty says it)
+    return { toast: `Track limits  ·  ${gain}  ·  lap deleted  ·  strike ${e.strike} of ${LIMITS.flagAt - 1} before the flag`, kind: 'warn', secs: 3 };
+  },
+  [EV.BW_FLAG]: () => ({ toast: `Black and white flag  ·  track limits  ·  the next one is a ${LIMITS.penalty} s penalty`, kind: 'warn', secs: 4 }),
+  [EV.OFF]: e => e.why === 'slower' ? { toast: `Off the track  ·  ${(-e.gain).toFixed(1)} s lost  ·  no advantage, no strike`, secs: 2.5 } : null,
+  [EV.GIVE_BACK]: e => ({ radio: `You gained a place off the track. Give it back to ${e.to} this lap, or it's a ${LIMITS.penalty} s penalty.`, secs: 5 }),
+  [EV.GAVE_BACK]: e => ({ radio: `Place given back to ${e.to}. You're free to race again.`, secs: 3 }),
+  [EV.PENALTY]: e => ({ toast: `+${e.seconds} s penalty  ·  ${PENALTY_WHY[e.reason] || 'track limits'}  (total +${e.total} s)`, kind: 'warn', secs: 3.5 }),
   [EV.BEACHED]: e => ({ toast: `${e.flipped ? 'Over on its side' : 'Beached in the gravel'}  ·  the marshals are recovering the car`, kind: 'warn', secs: SIM.OFFTRACK.recoverTime }),
   // airborne (SIM airborne.js) and a front wing half breaking off
   [EV.LANDED]: e => e.flipped || e.impact < 2 ? null : ({ radio: `Big landing${e.impact > 5 ? ': check the floor and suspension' : ''}. Are you OK?`, secs: 4 }),

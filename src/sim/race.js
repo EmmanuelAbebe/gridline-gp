@@ -1,6 +1,6 @@
 // Race formats, lap counting, the chequered flag, timing checkpoints and classification.
 import { tyreSet } from './tyre-temp.js';
-import { EV, CP, LAP_ZONE, LIMITS } from './tuning.js';
+import { EV, CP, LAP_ZONE } from './tuning.js';
 import { F1_2026 } from './classes/f1-2026.js';
 import { stockOf } from './spec.js';
 import { DRIVERS } from './drivers.js';
@@ -9,9 +9,10 @@ import { createCar } from './car.js';
 import { setupWear, fitTyres, bestCompound } from './pit.js';
 import { setupEnergy, energyAtLine } from './energy.js';
 import { setupAttack } from './attack.js';
-import { wrapIdx, speedOf, mulberry32 } from './math.js';
+import { mulberry32 } from './math.js';
 const randomSeed = () => Math.floor(Math.random() * 2 ** 32);   // the only Math.random in the sim
 import { emit } from './events.js';
+import { settleOff } from './limits.js';
 /** @typedef {import('./types.js').Car} Car */
 /** @typedef {import('./pit.js').Wear} Wear */
 /** @typedef {import('./types.js').Race} Race */
@@ -26,7 +27,7 @@ function normalizeFormat(f) {
 }
 // aiPace scales every AI driver's skill (difficulty, 1 = their own). wear = { fuel, tyres, damage } (pit.js setupWear).
 // seed: the race's random numbers (AI line biases and mistakes: race.rng); the same seed and inputs = the same race.
-export function createRace(format, { carClass = F1_2026, track = DEFAULT_TRACK, drivers = DRIVERS, aiPace = 1, wear = {}, seed = randomSeed(), activeAero = false, overtake = activeAero, aiFollow = 1, aiAlien = false, aiAssists = null, tyreTemp = false, compound = 'medium', hitbox = carClass.hitbox.parts, energy = true } = {}) {
+export function createRace(format, { carClass = F1_2026, track = DEFAULT_TRACK, drivers = DRIVERS, aiPace = 1, wear = {}, seed = randomSeed(), activeAero = false, overtake = activeAero, aiFollow = 1, aiAlien = false, aiAssists = null, tyreTemp = false, compound = 'medium', hitbox = carClass.hitbox.parts, energy = true, limits = null } = {}) {
   // carClass: the cars' class (classes/, spec.js): every car starts on its stock spec (one class per race)
   const fmt = normalizeFormat(format), rng = mulberry32(seed), stock = stockOf(carClass);
   // aiFollow: how tightly the AI follows its line (× lineSlope / lineSpeed, driving.js): ALIEN drives it closer
@@ -35,7 +36,9 @@ export function createRace(format, { carClass = F1_2026, track = DEFAULT_TRACK, 
   const AL = carClass.ai.alien;
   if (aiAlien) aiPace = (aiAssists && (!aiAssists.abs || !aiAssists.tc) ? AL.paceOff[track.id] ?? AL.paceOff.default : undefined) ?? AL.pace[track.id] ?? AL.pace.default;
   const aiTop = Math.max(0, ...drivers.filter(d => !d.player).map(d => d.skill));   // the fastest AI driver (ALIEN spread)
-  const race = { carClass, track, format: fmt, aiPace, aiFollow, aiAlien, aiTop, seed, rng, activeAero, overtake, tyreTemp, compounds: compound, hitbox,   // active-aero.js; tyre-temp.js; pit.js; collide.js (the cars' shape)
+  // limits: track limits as in a race (strikes, the black-and-white flag, penalties, places given back) or only the
+  // deleted lap ('laps': time trials, qualifying, practice); default by the format (limits.js)
+  const race = { limits: limits || (fmt.type === 'unlimited' ? 'laps' : 'race'), carClass, track, format: fmt, aiPace, aiFollow, aiAlien, aiTop, seed, rng, activeAero, overtake, tyreTemp, compounds: compound, hitbox,   // active-aero.js; tyre-temp.js; pit.js; collide.js (the cars' shape)
     laps: fmt.type === 'laps' ? fmt.laps : Infinity,               // distance; Infinity for timed / unlimited
     duration: fmt.type === 'timed' ? fmt.minutes * 60 : Infinity,  // seconds; the clock starts at lights out
     chequered: false, t: 0, fastest: Infinity, fastestBy: /** @type {Car} */ (null), wear: /** @type {Wear} */ (null),
@@ -79,6 +82,7 @@ const flagFor = (race, c) => race.chequered || c.lap > race.laps || (race.t >= r
 export function updateLap(race, c, oldIdx) {
   const N = race.track.N;
   if (oldIdx > N*(1-LAP_ZONE) && c.idx < N*LAP_ZONE) {
+    if (c.off) settleOff(race, c);           // (an off just before the line is judged on the lap it was on)
     c.lap++;
     if (c.lap >= 2 && !c.finished) {
       const lt = race.t - c.lapStart; c.lastLap = lt; c.lapStart = race.t; c.lastLapInvalid = c.lapInvalid;
@@ -94,24 +98,6 @@ export function updateLap(race, c, oldIdx) {
       race.chequered = true; c.finished = true; c.finishTime = race.t; c.finishLap = c.lap; emit(c, EV.FINISH);
     }
   } else if (oldIdx < N*LAP_ZONE && c.idx > N*(1-LAP_ZONE)) c.lap--;
-}
-
-// Track limits (LIMITS): count track metres covered with the whole car past the edge (the kerb where one is painted)
-// of a corner: on the inside (a cut), or on the outside faster than wideSpeed (running wide). Reaching cutDist is one
-// offence (EV.CUT, lap invalid, its `wide` says which), and past the warnings each adds a time penalty (EV.PENALTY).
-/** @param {Race} race @param {Car} c */
-export function updateLimits(race, c, oldIdx) {
-  const { N, ds, CK, KERB_K, runoff } = race.track, i = c.idx;
-  const edge = runoff[c.lat < 0 ? 0 : 1].kerb[i], past = Math.abs(c.lat) - LIMITS.halfWidth > edge && Math.abs(CK[i]) > KERB_K;
-  const inside = c.lat * CK[i] > 0, wide = past && !inside && speedOf(c) > LIMITS.wideSpeed;
-  if (!(past && inside) && !wide) { c.cutRun = 0; return; }
-  const d = wrapIdx(i - oldIdx, N);
-  if (d === 0 || d > N / 2 || c.finished) return;            // standing still or going backwards
-  const before = c.cutRun; c.cutRun += d * ds;
-  if (before < LIMITS.cutDist && c.cutRun >= LIMITS.cutDist) {
-    c.cuts++; c.lapInvalid = true; emit(c, EV.CUT, { wide: !inside });
-    if (c.cuts > LIMITS.warnings) { c.penalty += LIMITS.penalty; emit(c, EV.PENALTY, { seconds: LIMITS.penalty, total: c.penalty }); }
-  }
 }
 
 /** @param {Race} race @param {Car} c */

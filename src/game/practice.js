@@ -334,7 +334,7 @@ export function createPractice(ctx) {
     const gear = standing ? 1 : src?.gear && Number.isFinite(src.gear[i]) && src.gear[i] > 0 ? src.gear[i] : c.gear;
     Object.assign(c, { x, z, h, v, vy: 0, yawRate: 0, ax: 0, ay: 0, steer: 0, steerIn: null, sa: null, relaxF: null, relaxR: null, frontLock: 0, rearLock: 0, rearSpin: 0,
       slideF: 0, slideR: 0, lockF: false, lockR: false, spinR: false, air: null, upset: null, beached: false, beachedAt: 0, stuckT: 0, dirt: 0, gravelDepth: 0, damp: null,
-      gear, shiftT: 0, downQueue: 0, drive: 0, thr: 0, brake: 0, movedOff: true, revT: 0, aeroOpen: 0, aeroWant: false, cutRun: 0, lapInvalid: false,
+      gear, shiftT: 0, downQueue: 0, drive: 0, thr: 0, brake: 0, movedOff: true, revT: 0, aeroOpen: 0, aeroWant: false, off: null, lapInvalid: false,
       wallHit: false, touching: false, offTrack: false, surface: 'track', boostOn: false, pit: null, pitRequest: false });
     c.soc = race.energy ? race.energy.perLap : c.spec.cls.ers.store * c.spec.cls.ers.start;
     if (SIM.rpmAt) c.rpm = Math.min(c.spec.cls.car.engine.redline ?? Infinity, SIM.rpmAt(v, gear, c.spec));   // (the dash while held)

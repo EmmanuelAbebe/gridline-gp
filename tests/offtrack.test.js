@@ -138,19 +138,18 @@ test('sausage kerbs upset the car', () => {
   assert.ok(Math.abs(c.yawRate - w0) > 0.1, 'yaw kick');
 });
 
-test('track limits: running wide at speed counts, a slow car rejoining does not', () => {
-  // outside of the first corner, whole car past the kerb, moving along the track
+test('track limits: running wide at speed counts, a car rejoining after a spin does not', () => {
+  // the outside of the first corner, all four tyres past the white line, then back on the road; through afterMove
   const i0 = [...T.CK].findIndex((k, i) => Math.abs(k) > T.KERB_K && Math.abs(T.K[i]) > T.KERB_K), side = T.CK[i0] > 0 ? 0 : 1, s = side ? 1 : -1;
-  // drive the check through afterMove: move the car sample by sample along the outside
-  // (past the painted kerb's outer edge, wherever the layout ends it: HW + KERB)
-  const out = i => Math.max(T.runoff[side].kerb[i], T.HW + T.KERB) + 1.5;
-  const run = v => { const { race, c } = solo(); place(c, i0, s * out(i0));
-    for (let k = 1; k < 10; k++) { const i = i0 + k; c.x = PX[i] + NX[i] * s * out(i); c.z = PZ[i] + NZ[i] * s * out(i); c.v = v; race.t += DT;
-      S.drivePlayer(race, c, { thr: 0, brk: 0, steer: 0, analog: true }, 0); }
+  const out = T.HW + S.LIMITS.wheel + 1.5;
+  const run = (v, vy) => { const { race, c } = solo(); place(c, i0, s * out);
+    for (let k = 1; k < 80; k++) { const i = i0 + k, l = k < 10 ? s * out : 0; c.x = PX[i] + NX[i] * l; c.z = PZ[i] + NZ[i] * l; c.v = v; c.vy = k < 10 ? vy : 0;
+      race.t += T.ds / v; S.drivePlayer(race, c, { thr: 0, brk: 0, steer: 0, analog: true }, 0); }
     return c; };
-  const fast = run(40);
-  assert.equal(fast.cuts, 1); assert.ok(fast.lapInvalid && fast.events.some(e => e.type === S.EV.CUT && e.wide));
-  assert.equal(run(5).cuts, 0);
+  const fast = run(40, 0);
+  assert.equal(fast.cuts, 1); assert.ok(fast.lapInvalid && fast.events.some(e => e.type === S.EV.CUT));
+  const spun = run(5, 4);
+  assert.equal(spun.cuts, 0); assert.ok(spun.events.some(e => e.type === S.EV.OFF && e.why === 'spin'));
 });
 
 test('rolling backwards in a forward gear (after a spin): the brakes stop it, they never push it forwards', () => {

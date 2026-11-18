@@ -2,7 +2,8 @@
 // the player and the AI only decide steering, throttle, brake and shifts.
 import { axleTempGrip } from './tyre-temp.js';
 import { damageGripK } from './pit.js';
-import { AI, ASSISTS, TUNING, SPEED_STEER } from './tuning.js';
+import { AI, ASSISTS, TUNING, SPEED_STEER, LIMITS } from './tuning.js';
+import { owesNear } from './limits.js';
 import { STOCK, stockOf } from './spec.js';
 import { aiOf } from './ai-profile.js';
 import { clamp, wrapA, wrapIdx } from './math.js';
@@ -177,7 +178,8 @@ export function driveAI(race, c, dt, skillOverride = 0) {
   // (ALIEN: its full pace only in clean air on its line; in traffic eased to alienK, see the end of the racecraft)
   // (ALIEN: the drivers' gaps to the fastest one × (1 + spread): a hunter or two, the rest about a great lap)
   const own = alien ? c.skill - AI.alien.spread * ((race.aiTop ?? c.skill) - c.skill) : c.skill;
-  const skill = (skillOverride || own * (race.aiPace || 1) * (alien ? c.alienK : 1)) * (1 + c.mistake);
+  // (a place gained off the track goes back: limits.js; it eases off while the car it owes is close behind)
+  const skill = (skillOverride || own * (race.aiPace || 1) * (alien ? c.alienK : 1)) * (1 + c.mistake) * (c.owe.length && owesNear(race, c) ? LIMITS.giveBack : 1);
   const ti = (c.idx + Math.round((AI.look + sp * AI.lookTime) / ds)) % N;
   // the next corner: samples to its braking zone, its apex and which side its inside is (+1 = right)
   const toBrake = BRK[c.idx], apex = APEX[c.idx], inside = Math.sign(LK[apex]) || 1;
@@ -210,7 +212,8 @@ export function driveAI(race, c, dt, skillOverride = 0) {
     const heading = race.t - o.aiT < 0.05, toward = gap < AI.cutRange && heading ? o.offset - c.offset : dlat;
     const near = Math.min(Math.abs(dlat), Math.abs(toward));
     if (gap < -AI.alongside || gap > AI.followRange || near >= AI.sideGap) continue;
-    if (gap > 0 && near < AI.followLat) followCap = Math.min(followCap, o.v + (gap - (alien ? AI.alien.attack.followGap : AI.followGap)) * AI.followGain);
+    // (a car giving this one a place back, limits.js, isn't followed: it is let by, so it goes round it)
+    if (gap > 0 && near < AI.followLat && !o.owe.some(w => w.car === c)) followCap = Math.min(followCap, o.v + (gap - (alien ? AI.alien.attack.followGap : AI.followGap)) * AI.followGain);
     if (gap > AI.alongside) { if (!lane || gap < lane.gap) lane = { o, gap }; }
     else if (Math.abs(dlat) >= AI.sideGap) continue;
     // side by side: keep room from where it is and, for an AI car, where it is heading
@@ -237,7 +240,7 @@ export function driveAI(race, c, dt, skillOverride = 0) {
   } else c.passBy = null;
   // defend: one move to the inside before the braking zone, held to the apex (only against a real threat: close,
   // in our slipstream and at least as fast; not with a car already alongside)
-  if (behind && c.defendTo < 0 && !skillOverride && toBrake * ds < C.defendFrom && toBrake * ds > C.defendLate
+  if (behind && c.defendTo < 0 && !skillOverride && !c.owe.length && toBrake * ds < C.defendFrom && toBrake * ds > C.defendLate
       && -behind.gap < C.defendRange && behind.o.slipBy === c && behind.o.v > c.v - 1 && lo === -edge && hi === edge && c.defendZone !== apex
       && !(VP[apex] > CA.defendBelow)) {                      // (the class's: only into corners slower than defendBelow m/s)
     c.defendZone = apex;                                     // decided once per corner
@@ -345,6 +348,8 @@ export function driveAI(race, c, dt, skillOverride = 0) {
   }
   // an electric car making its energy last (energy.js: c.liftM m before a braking point): lift and coast
   if (c.liftM > 0 && race.energy && brk === 0 && sp > race.carClass.energy.liftFrom) { const to = BRK[c.idx] * ds; if (to > 0 && to < c.liftM) thr = 0; }
+  // (giving a place back: on the straights too, where the profile is the car's top speed, it lifts to let the car by)
+  if (c.owe.length && owesNear(race, c)) thr = Math.min(thr, LIMITS.giveThr);
   if (!c.assists.abs || !c.assists.tc) [thr, brk] = feelPedals(c, thr, brk, dt);
   // (everything above asks for a share of the torque; the pedal that gives it, through the torque map: vehicle.js)
   if (thr > 0) thr = FM.pow(thr, 1 / c.spec.cls.car.engine.pedalMap);

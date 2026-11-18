@@ -1,6 +1,7 @@
 // Moving a car and everything that has to run after any position change.
 import { locate, resolveWalls, updateSurface, updateBeached } from './car.js';
-import { updateLap, updateCheckpoints, updateLimits } from './race.js';
+import { updateLap, updateCheckpoints } from './race.js';
+import { updateLimits } from './limits.js';
 import { addDamage, laneWalls } from './pit.js';
 import { wrapIdx } from './math.js';
 /** @typedef {import('./types.js').Car} Car */

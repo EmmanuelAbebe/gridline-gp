@@ -88,8 +88,11 @@ export function createCar(track, driver, slot, rng, spec = STOCK) {
     offset: lat, bias: (rng()-0.5)*1.0, mistake: 0, mistakeEnd: -1, passBy: null, passSide: 1, aiT: -1, dirtyK: 1,
     pressure: 0, defendTo: -1, defendSide: 1, defendZone: -1, alienK: 1,   // alienK: ALIEN's pace in traffic (driving.js)
     maxSteer: 0,   // rad: the circuit's steering rack (track.maxSteer: Monaco's high-lock rack), 0 = the class's own lock
-    // track limits (race.js): metres of the current cut, cuts so far, penalty seconds, current / last lap invalid
-    cutRun: 0, cuts: 0, penalty: 0, lapInvalid: false, lastLapInvalid: false,
+    // track limits (limits.js): offences counted (strikes in a race), penalty seconds, current / last lap invalid; the off
+    // being timed, places owed, the best clean pass per sample (s), the last step's time, the last contact's, events read
+    cuts: 0, penalty: 0, lapInvalid: false, lastLapInvalid: false,
+    off: /** @type {{ p0: number, t0: number, v0: number, back: number, spin: boolean, contact: boolean, ahead: any[] } | null} */ (null),
+    owe: /** @type {{ car: any, by: number }[]} */ ([]), limBest: /** @type {Float32Array | null} */ (null), limT: 0, limHit: -Infinity, limSeen: 0,
     // timing (race.js)
     lap: 0, finished: false, finishTime: 0, finishLap: 0, lapStart: 0, lastLap: 0, bestLap: Infinity, cpT: [], lastCp: -1,
     // fuel, tyres, damage, pit stops (pit.js)
@@ -150,7 +153,7 @@ export function updateBeached(race, c) {
     const i = c.idx, s = c.lat < 0 ? -1 : 1, R = track.runoff[s < 0 ? 0 : 1];
     const lat = s * Math.min(R.turf[i] + O.recoverLat, R.wall[i] - O.recoverWall);
     c.x = track.PX[i] + track.NX[i] * lat; c.z = track.PZ[i] + track.NZ[i] * lat; c.lat = lat; c.h = headingAt(track, i);
-    c.v = c.vy = c.yawRate = 0; c.beached = false; c.upset = null; c.stuckT = 0; c.dirt = 1; c.gear = 1; c.cutRun = 0;
+    c.v = c.vy = c.yawRate = 0; c.beached = false; c.upset = null; c.stuckT = 0; c.dirt = 1; c.gear = 1;
     updateSurface(track, c); emit(c, EV.RECOVERED);
     return;
   }

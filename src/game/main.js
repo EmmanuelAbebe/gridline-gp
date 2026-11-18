@@ -219,7 +219,8 @@ function newRace() {
   const practiceRun = game.session === 'practice';              // (practice mode: you alone, no limit, nothing wears)
   const format = quali ? { type: 'timed', minutes: +s.quali } : practiceRun ? { type: 'unlimited' } : raceFormat(s);
   // (raceOpts: what the replay keeps of them, SIM replay.js: the same options + seed + your inputs = the same race)
-  const raceOpts = { wear: quali || practiceRun ? {} : raceWear(s), aiAssists: aiAssistsOf(s),
+  // (limits: qualifying and practice only delete laps, as a time trial; races count strikes: SIM limits.js)
+  const raceOpts = { wear: quali || practiceRun ? {} : raceWear(s), aiAssists: aiAssistsOf(s), limits: quali || practiceRun ? 'laps' : null,
     compound: s.type === 'trial' || quali || practiceRun ? game.garage.tyres.start : 'auto',      // (the rivals' teams pick their tyres: SIM bestCompound)
     hitbox: CarModels.hitbox(Design.data.car) };                         // (the shape of the cars in the race: 2026 or classic)
   const cls = garageClass(game.garage), race = SIM.createRace(format, { carClass: cls, track, drivers: field, aiPace: RACE_SETUP.aiLevels[s.ai].pace, aiFollow: RACE_SETUP.aiLevels[s.ai].follow || 1, aiAlien: !!RACE_SETUP.aiLevels[s.ai].alien, ...raceAero(s, cls), tyreTemp: s.tyreTemp === 'on', ...raceOpts });

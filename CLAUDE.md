@@ -652,7 +652,22 @@ Tunables live in data tables (config modules), not inline in the logic.
      → `c.mistake` share too fast for `length` m (never with skillOverride). Pointing the wrong way → full lock at
      recoverSpeed. Tests: tests/ai.test.js. Solo fastest-rival laps: pace 0.8 ≈ 36 s, 0.88 ≈ 34, 0.95 ≈ 32.9,
      1.03 ≈ 32.1 (user's best ≈ 33.0 s on 2026-10-13, before the new AI).
-   - Track limits (`LIMITS`, race.js `updateLimits`, run in afterMove): a cut = whole car (|lat| − halfWidth 1.1)
+   - Track limits, since 2026-11-18 (user: "exceeding track limits shouldn't be an immediate or even a warning for penalty
+     if no advantage is taken … fair and relatively, if not exactly, follow FIA rules"; chose the white line and 0.1 s):
+     `limits.js` + `LIMITS`. Off = all four tyres past the white line (|lat| − `wheel` 0.6 > HW; kerbs are outside it, as
+     the FIA's), anywhere; each off is timed from leaving to `after` 100 m past rejoining against the car's best clean pass
+     of that stretch (`c.limBest` per sample, learnt on the road) or the racing line at its pace over the 150 m before (else
+     the speed it left at). ≥ `margin` 0.1 s slower = no advantage, nothing counts (EV.OFF {gain, why: slower}); pushed off
+     (contact within 2 s), spinning (> 0.5 rad drift), beached / upset: justified (EV.OFF why). Else an offence (EV.CUT
+     {gain, strike, race}): the lap deleted; in a race (race.limits 'race', createRace `limits`; 'laps' = time trials,
+     qualifying, practice: only the lap) a strike: the 3rd brings the black-and-white flag (EV.BW_FLAG), each one after it
+     5 s (EV.PENALTY reason 'limits'), a gain ≥ `bigGain` 1 s is 5 s at once ('gain'). Places gained (cars within 150 m
+     ahead when it left, behind at the settling) go back within a lap (car `owe`, EV.GIVE_BACK / GAVE_BACK, else 5 s
+     'place'); the AI gives them back (driving.js: × giveBack 0.9 pace, throttle ≤ giveThr 0.6 while the car it owes is
+     within 200 m behind; the follower doesn't follow-cap a car yielding to it; an owing car doesn't defend). An off over
+     the line is judged on the lap it started (updateLap settles it first). Replays record race.limits. Measured: positions
+     in every sim-trace race identical (only the events changed); the AI field: ≤ 1 offence per race, no flags.
+     tests/limits.test.js. Old (until 2026-11-18): a cut = whole car (|lat| − halfWidth 1.1)
      past the edge (HW + KERB where kerbed, else HW) on the inside of a corner (`track.CK` = strongest K within ±20
      samples, > KERB_K) for ≥ cutDist 5 m of track. Each cut: EV.CUT, `c.lapInvalid` (lap can't be best/fastest;
      `c.lastLapInvalid` after the line); after `warnings` 2, each cut adds `penalty` 2 s to `c.penalty` (EV.PENALTY).

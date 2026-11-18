@@ -242,12 +242,15 @@ export const SECTORS = Object.freeze({ count: 3, merge: 6, minDrop: 6, launch: 1
 // kerbs where |curvature| > kerbK; runoff = the default barrier distance past the road edge (the layout varies it)
 // samples: fixed count, or (when absent) one sample every `ds` metres; Elkmoor fixes 1200 (≈ 2.06 m)
 export const TRACK_DEFAULTS = Object.freeze({ ds: 2.06, halfWidth: 7.5, kerb: 1.4, runoff: 14, kerbK: 0.0025, style: 'permanent' });
-// Track limits (race.js): a cut = the whole car (centre ± halfWidth) past the edge (the kerb where one is painted, else
-// the white line) on the inside of a corner (curvature over ±cornerSpan samples above KERB_K), for at least cutDist
-// metres of track. Every cut invalidates the lap; after `warnings` cuts in a race each one adds `penalty` s.
-// Since 2026-10-18 running wide counts too (whole car past the outside edge at more than wideSpeed m/s, as in F1:
-// the run-off no longer costs much time, so it would be quicker); a slow car that spun or was recovered doesn't.
-export const LIMITS = Object.freeze({ halfWidth: 1.1, cutDist: 5, cornerSpan: 20, warnings: 2, penalty: 2, wideSpeed: 15 });
+// Track limits (limits.js, 2026-11-18: the FIA's white line, offences only with an advantage): off = the inner tyres'
+// inside edge (`wheel` m from the car's centre) past the road's edge; timed to `after` m past rejoining against the car's
+// best clean pass (or the line at its pace over the `paceSpan` m before); `margin` s slower = no advantage. In a race the
+// `flagAt`-th offence is the black-and-white flag, each one after it `penalty` s, a gain of `bigGain` s or more `penalty` s at
+// once; justified: contact within `contactSpan` s, a spin past `spin` rad, beached; an off longer than `maxOff` s is settled
+// there. Places gained (cars within `aheadSpan` m ahead when it left) go back within a lap; the AI slows to `giveBack` of
+// its pace and `giveThr` throttle while the car it owes is within `yieldSpan` m behind. cornerSpan: track.js CK (curvature span of a corner).
+export const LIMITS = Object.freeze({ wheel: 0.6, after: 100, paceSpan: 150, margin: 0.1, flagAt: 3, penalty: 5, bigGain: 1,
+  contactSpan: 2, spin: 0.5, maxOff: 20, aheadSpan: 150, giveBack: 0.9, giveThr: 0.6, yieldSpan: 200, cornerSpan: 20 });
 export const GRID = Object.freeze({ front: 6, spacing: 7.5, lat: 3.2 }); // metres behind the line, between slots, off centre
 export const CP = 20;          // checkpoint spacing in samples, for timing gaps
 export const LAP_ZONE = 0.2;   // fraction of the lap either side of the line used to detect a crossing
@@ -297,7 +300,7 @@ export const STRATEGY = Object.freeze({ stopLaps: 0.3, maxWear: 0.8, more: 2, en
 
 // Things that happen to a car during a step: the `type` of the event objects in car.events (events.js `emit`).
 export const EV = Object.freeze({ LAP: 'lap', FASTEST: 'fastest', FINISH: 'finish', WALL: 'wall', CONTACT: 'contact',
-  SHIFT: 'shift', SHIFT_DENIED: 'shift-denied', CUT: 'cut', PENALTY: 'penalty',
+  SHIFT: 'shift', SHIFT_DENIED: 'shift-denied', CUT: 'cut', PENALTY: 'penalty', OFF: 'off', BW_FLAG: 'bw-flag', GIVE_BACK: 'give-back', GAVE_BACK: 'gave-back',
   SAUSAGE: 'sausage', BEACHED: 'beached', RECOVERED: 'recovered',
   PIT_IN: 'pit-in', PIT_STOP: 'pit-stop', PIT_READY: 'pit-ready', PIT_GO: 'pit-go', PIT_OUT: 'pit-out', DAMAGE: 'damage',
   FUEL_LOW: 'fuel-low', FUEL_BOX: 'fuel-box', FUEL_OUT: 'fuel-out', TYRES_WORN: 'tyres-worn', TYRES_WARM: 'tyres-warm', TYRES_HOT: 'tyres-hot',

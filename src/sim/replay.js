@@ -98,7 +98,7 @@ export function createReplayRecorder(race, opts, car) {
     v: REPLAY.version, physics: TUNING.PHYSICS, sim: SIM_VERSION, circuit: T.id, zones: T.aeroKey === 'auto' ? null : aeroZonesInMetres(T),
     race: { carClass: race.carClass.id, format: opts.format, seed: race.seed, aiPace: race.aiPace, aiFollow: race.aiFollow, aiAlien: race.aiAlien, activeAero: race.activeAero,
       overtake: race.overtake, tyreTemp: !!race.tyreTemp, compound: opts.compound ?? 'medium', wear: opts.wear ?? {}, aiAssists: opts.aiAssists ?? null,
-      hitbox: opts.hitbox ?? null },
+      hitbox: opts.hitbox ?? null, limits: race.limits },
     drivers: race.cars.map(c => c.code), player: { setup: car.setup, mods: car.mods, compound: car.compound },
     finishedAiSkill: opts.finishedAiSkill ?? 0,
   };
@@ -137,7 +137,7 @@ export function replayRun(rp, { track = null, onStep = null } = {}) {
   if (drivers.some(d => !d)) throw new Error('unknown driver');
   if (!carClass) throw new Error(`car class ${R.carClass}`);
   const race = createRace(R.format, { carClass, track: T, drivers, aiPace: R.aiPace, aiFollow: R.aiFollow, aiAlien: R.aiAlien, seed: R.seed,
-    activeAero: R.activeAero, overtake: R.overtake, tyreTemp: R.tyreTemp, compound: R.compound, wear: R.wear, aiAssists: R.aiAssists,
+    activeAero: R.activeAero, overtake: R.overtake, tyreTemp: R.tyreTemp, compound: R.compound, wear: R.wear, aiAssists: R.aiAssists, limits: R.limits ?? null,
     ...(R.hitbox ? { hitbox: R.hitbox } : {}) });
   const car = race.cars.find(c => c.player), prefs = {};
   car.spec = carSpec(rp.player.setup, rp.player.mods, carClass);
