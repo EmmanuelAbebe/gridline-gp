@@ -74,7 +74,7 @@ model and deterministic maths, without the stick smoother, the keyboard parts or
 > COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 > OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## Real circuits (Monza, Monaco, Mexico City E-Prix)
+## Real circuits (Monza, Monaco)
 
 The circuits' outlines and heights (src/sim/circuits-real.js, made by tools/real-circuits.mjs) are smoothed, resampled
 and started at the real start line; the game draws its own roads, kerbs, walls and scenery round them. Circuit names are
@@ -99,8 +99,7 @@ One or Formula E.
 > COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 > OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-- Mexico City E-Prix (the Formula E layout), Monza's start line and Monaco's tunnel: © OpenStreetMap contributors
-  (https://www.openstreetmap.org/copyright), data available under the Open Database License (ODbL).
-- Heights: Monza and Monaco from EU-DEM v1.1 (© European Union, Copernicus Land Monitoring Service), read through
-  OpenTopoData (https://www.opentopodata.org). Monaco's harbour section (tunnel exit to the line) is set by hand to
-  harbour level, where the elevation data reads the buildings. Mexico City is flat.
+- Heights: the shape from EU-DEM v1.1 (© European Union, Copernicus Land Monitoring Service), read through OpenTopoData
+  (https://www.opentopodata.org), scaled to each circuit's official height range (Monaco 42 m, Monza 12.8 m, as published by
+  Formula 1); Monaco's harbour section (tunnel exit to the line) is set by hand to harbour level, where the elevation data
+  reads the buildings. Start lines and Monaco's tunnel are placed from the outlines' own shape.

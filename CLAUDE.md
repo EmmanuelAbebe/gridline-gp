@@ -1680,7 +1680,7 @@ solo start; `GRIDLINE_SMOKE_GHOST=file` loads that ghost and screenshots `out-gh
   git-excluded tools/blender/out/real-circuits (work/prep.mjs: smoothed (σ 8 m, Monza 10), started at the mapped start
   line, heights from OpenTopoData every 30 m, DEM outliers > 4 m off the 150 m median dropped, Monaco's tunnel keys dropped
   and its harbour section pinned to harbour level by hand (the DEM reads roofs there); run.mjs: build + checks + AI laps).
-- Pilot (in the game): `monza` (7.5 m half-width, real heights 18 m), `monaco` (street, 5.5 m, ~50 m climb, `maxWall` 4:
+- Pilot (in the game; see round 3 for what changed since): `monza` (7.5 m half-width, real heights 18 m), `monaco` (street, 5.5 m, ~50 m climb, `maxWall` 4:
   barriers hug the road, no escape roads; `tunnels` [[1439, 1888]] m: world.js builds walls, a lit ceiling and the hotel on
   top (CONFIG.tunnel); `maxSteer` 0.4 rad: the teams' high-lock Monaco rack, the class's 0.3 turns ~11 m and Loews is 9–10 m
   on the centre line in both OSM and the F1 data), `mexicofe` (Mexico City E-Prix, 5 m: two legs of the stadium section run
@@ -1697,6 +1697,19 @@ solo start; `GRIDLINE_SMOKE_GHOST=file` loads that ghost and screenshots `out-gh
   roads don't overlap (2·HW + 1), grid on a ≥ 250 m radius, tightest radius 7.5 m, curvature jump < 0.025, the test driver
   looks 16 m ahead, a shared wall ≥ 0.5 m off the other road, the attack zone 0.6·HW off the line. Next: the other 21 F1 +
   the rest of Formula E in batches (most need the shared-wall rule; Suzuka a bridge).
+
+- Round 3 (2026-11-18; user: only 3 circuits, "no fe real world circuit", Mexico City "too narrow", Monaco's elevation
+  "too exaggerated"; then "the standard 12 meter minimum and above for width", "no licensing problems at all"): only
+  permissive sources now: outlines bacinger/f1-circuits (MIT), heights EU-DEM (Copernicus, credit) via OpenTopoData scaled to
+  the official climb (F1.com "Highs and lows": Monaco 42 m, Monza 12.8 m; the DEM read 50.7 / 18.6 m: roofs, trees) —
+  `climb` in prep.mjs; Monaco's DEM is mostly rooftops, so its profile is hand-set at its corners (prep.mjs `profile`,
+  steepest 12.6 % before Portier). OpenStreetMap dropped (ODbL): Monza starts at the outline's own first point, Monaco's
+  tunnel is placed from its own corners (70 m after Portier to 230 m before the chicane: 1500–1880 m), `mexicofe` removed
+  (its outline was OSM's; a Formula E layout needs a hand trace). Widths ≥ 12 m (FIA minimum): Monza 15, Monaco 12.
+  TUM racetrack-database (LGPL widths) declined. FastF1 (private elevation check only) needs an F1 account since 3.9
+  (F1_USERNAME / F1_PASSWORD): not used; venv kept in tools/blender/out/real-circuits/venv (fastf1 3.9.2, deps pinned ≥ 2
+  weeks old). Next (the user's plan): road width along the lap (≥ 12 m, wider where needed), more F1 circuits in batches,
+  recognisable landmarks placed by hand (no OSM buildings).
 
 ## Ideas not done yet
 - Online leaderboard with replay validation: `docs/leaderboard-plan.md`. Phase 0 done 2026-10-28: replays
