@@ -16,7 +16,7 @@ const T = SIM.track, L = SIM.buildSectors(T);
 test('every circuit: corners, mini-sectors end to end over the lap, three sectors of a fair share each', () => {
   for (const [id, circuit] of Object.entries(SIM.CIRCUITS)) {
     const track = SIM.buildTrack(circuit), S = SIM.buildSectors(track), N = track.N;
-    assert.ok(S.corners.length >= 4 && S.corners.length <= 14, `${id}: ${S.corners.length} corners`);
+    assert.ok(S.corners.length >= 4 && S.corners.length <= (circuit.real ? 20 : 14), `${id}: ${S.corners.length} corners`);
     assert.equal(S.minis[0].from, 0); assert.equal(S.minis[S.minis.length - 1].to, N);
     for (let m = 1; m < S.minis.length; m++) assert.equal(S.minis[m].from, S.minis[m - 1].to, `${id}: mini ${m} follows on`);
     assert.equal(S.sectors.length, 3);

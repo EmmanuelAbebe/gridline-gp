@@ -1725,6 +1725,27 @@ solo start; `GRIDLINE_SMOKE_GHOST=file` loads that ghost and screenshots `out-gh
   (F1_USERNAME / F1_PASSWORD): not used; venv kept in tools/blender/out/real-circuits/venv (fastf1 3.9.2, deps pinned ≥ 2
   weeks old). Next (the user's plan): road width along the lap (≥ 12 m, wider where needed), more F1 circuits in batches,
   recognisable landmarks placed by hand (no OSM buildings).
+- Round 4, every F1 circuit in the dataset (2026-11-18; user: "lets get the rest of the maps for f1 and fe (all of them or if
+  they are a lot 100 at most)"): the other 38 of bacinger/f1-circuits' 40 (the 2026 calendar + historic: Spa, Red Bull Ring,
+  Interlagos, Suzuka, … Kyalami, Watkins Glen), 49 circuits in all. tools/blender/out/real-circuits/work/real-list.mjs = [id,
+  dataset id, name, street, theme, DEM, climb]; prep.mjs adds them. Heights: eudem25m (Europe, Turkey), ned10m (USGS NED, US,
+  bare earth), srtm30m elsewhere (both public domain); scaled to F1.com's "Highs and lows" (2016) where it has the circuit
+  (21: Spa 102.2, Red Bull Ring 63.5, Interlagos 43, Suzuka 40.4, Hungaroring 34.7, COTA 30.9, Barcelona 29.6, Baku 26.8,
+  Sepang 22, Bahrain 16.9, Silverstone 11.3, Yas 10.7, Shanghai 7.4, Singapore 5.3, Montreal 5.2, Hockenheim 4.3, Mexico 2.8,
+  Albert Park 2.6, Sochi 1.9), else the DEM's own; raw SRTM without a figure (Kyalami, Buenos Aires, Jacarepaguá, Jeddah,
+  Lusail) smoothed over ±2 keys (its noise made false crests). Suzuka's crossover: prep `bridge` (+5 m on the back straight,
+  −3 m under it, over 260 m: 8.3 m apart). Baku: two legs on one boulevard 9–11 m apart in the data → prep `minGap` 14.5
+  pushes them ~2 m apart. Lengths within 1 % of the official ones. Street style (walls close): Baku, Singapore, Montreal,
+  Albert Park, Sochi, Jeddah (maxWall 8), Miami, Las Vegas; Madring a road course (its run-offs). Racing lines for both
+  classes (F1 / FE, racing 2.2 m, ALIEN 0.8 / street 1.5) made in parallel: lap-optimum `LINE_OUT=dir` writes one line per
+  file, tools/merge-lines.mjs adds them (152 lines, ~28 min on 11 cores). ALIEN pace / paceOff per circuit scanned (the most
+  that stays clean, cold tyres without assists for paceOff). AI without traction control (driving.js feelPedals): new
+  `ai.feel.gripThr` 0.9 = it never asks the rears for more torque than their grip × what the cornering leaves / the full
+  drive in that gear (it learnt each gear's cap only by spinning once; the real circuits' 1st-gear hairpins spun LEGEND at
+  Montreal, Red Bull Ring, Suzuka, Interlagos); invented circuits' assists-off LEGEND laps ±0.2 s, Cobalt / Monaco +1 s, the
+  launch unchanged; sim-trace identical (its AI has TC). Known: LEGEND slides (caught) out of Kyalami's tightening 3.7 km
+  corner on cold tyres (tyre-temp.test.js allows it). Tests ~3.7 min. The Continue tile shows "n / 49" instead of a dot per
+  circuit (> 14). Formula E: no permissive layout data (OSM only); waiting on the user.
 
 ## Ideas not done yet
 - Online leaderboard with replay validation: `docs/leaderboard-plan.md`. Phase 0 done 2026-10-28: replays

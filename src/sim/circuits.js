@@ -180,6 +180,198 @@ export const CIRCUITS = Object.freeze({
     ...REAL_OUTLINES.monaco,
     blurb: 'Up the hill to Casino Square, down through the hairpin, the tunnel along the harbour and round the swimming pool. No room at all.',
   },
+  // the rest of the dataset (2026-11-18, user: "lets get the rest of the maps"): heights scaled to F1.com's official
+  // climb where it gives one, else the terrain data's own (tools/blender/out/real-circuits/work/real-list.mjs)
+  spa: {
+    name: 'Spa-Francorchamps', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.spa,
+    blurb: 'Down to La Source, through Eau Rouge and up Raidillon, the Kemmel straight, Pouhon and the Bus Stop: 102 m of climb in the Ardennes.',
+  },
+  redbullring: {
+    name: 'Red Bull Ring', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.redbullring,
+    blurb: 'A short lap in the Styrian hills: three heavy stops uphill and down, then two fast rights back to the line.',
+  },
+  interlagos: {
+    name: 'Interlagos', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.interlagos,
+    blurb: 'Anticlockwise in a bowl: the Senna S down the hill, the infield, and the long climb past the pits.',
+  },
+  suzuka: {
+    name: 'Suzuka', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.suzuka,
+    blurb: 'A figure of eight: the esses, Degner, the hairpin, Spoon, under the bridge to 130R and the chicane.',
+  },
+  hungaroring: {
+    name: 'Hungaroring', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.hungaroring,
+    blurb: 'Twisty and dusty in a valley outside Budapest: one straight and corner after corner.',
+  },
+  cota: {
+    name: 'Circuit of the Americas', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.cota,
+    blurb: 'Up the hill to the hairpin at turn 1, the esses, the long back straight and a stadium section.',
+  },
+  barcelona: {
+    name: 'Barcelona-Catalunya', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.barcelona,
+    blurb: 'Every kind of corner: the long right at turn 3, Campsa over the crest and the last fast sweep.',
+  },
+  baku: {
+    name: 'Baku', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.baku,
+    blurb: 'The longest flat-out run on the calendar past the old city walls, and the castle section barely wide enough for two.',
+  },
+  sepang: {
+    name: 'Sepang', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.sepang,
+    blurb: 'Two long straights joined by a hairpin, the fast esses and tropical heat.',
+  },
+  bahrain: {
+    name: 'Bahrain', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.bahrain,
+    blurb: 'In the desert at Sakhir: heavy stops into long straights, and a fast drop through turn 10.',
+  },
+  silverstone: {
+    name: 'Silverstone', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.silverstone,
+    blurb: 'An old airfield: Copse, Maggotts, Becketts and Chapel flat out, Stowe and Club.',
+  },
+  yasmarina: {
+    name: 'Yas Marina', real: true, theme: 'harbour', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.yasmarina,
+    blurb: 'Round the marina and under the hotel: long straights, a twisty last sector.',
+  },
+  shanghai: {
+    name: 'Shanghai', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.shanghai,
+    blurb: 'The ever-tightening snail of turn 1 and the longest back straight into a hairpin.',
+  },
+  singapore: {
+    name: 'Marina Bay', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.singapore,
+    blurb: 'Through the city at night: wall-lined right angles, a bridge and the bay.',
+  },
+  montreal: {
+    name: 'Gilles-Villeneuve', real: true, style: 'street', theme: 'woods', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.montreal,
+    blurb: 'On an island in the St Lawrence: chicanes, a hairpin, the long straight and the wall of champions.',
+  },
+  hockenheim: {
+    name: 'Hockenheim', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.hockenheim,
+    blurb: 'Through the forest to the hairpin, back up to the stadium.',
+  },
+  mexico: {
+    name: 'Hermanos Rodríguez', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.mexico,
+    blurb: 'At 2,200 m the air is thin: a huge straight, the esses and the stadium through the old Peraltada.',
+  },
+  melbourne: {
+    name: 'Albert Park', real: true, style: 'street', theme: 'woods', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.melbourne,
+    blurb: 'Round the lake in Albert Park: quick, smooth and lined with walls.',
+  },
+  sochi: {
+    name: 'Sochi', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.sochi,
+    blurb: 'Round the Olympic park by the Black Sea: a long curving turn 3 and right angles.',
+  },
+  paulricard: {
+    name: 'Paul Ricard', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.paulricard,
+    blurb: 'In the Provence hills: the Mistral straight, broken by a chicane, and Signes flat out.',
+  },
+  nurburgring: {
+    name: 'Nürburgring', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.nurburgring,
+    blurb: 'The modern Grand Prix track in the Eifel: up and down, the Mercedes Arena and the last chicane.',
+  },
+  imola: {
+    name: 'Imola', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.imola,
+    blurb: 'Anticlockwise along the river: Tamburello, Acque Minerali, Rivazza, up and down the hills.',
+  },
+  portimao: {
+    name: 'Portimão', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.portimao,
+    blurb: 'A rollercoaster in the Algarve: blind crests and drops, the last corner climbing onto the straight.',
+  },
+  mugello: {
+    name: 'Mugello', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.mugello,
+    blurb: 'In the Tuscan hills: a long straight over a crest into San Donato, then fast sweeping corners.',
+  },
+  istanbul: {
+    name: 'Istanbul Park', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.istanbul,
+    blurb: 'Anticlockwise on a hillside: the drop into turn 1 and the four-apex turn 8.',
+  },
+  zandvoort: {
+    name: 'Zandvoort', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.zandvoort,
+    blurb: 'Among the dunes by the North Sea: narrow, old and quick.',
+  },
+  magnycours: {
+    name: 'Magny-Cours', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.magnycours,
+    blurb: 'In the middle of France: the Adelaide hairpin, the Nürburg chicane and the Imola chicane.',
+  },
+  estoril: {
+    name: 'Estoril', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.estoril,
+    blurb: 'Near Lisbon: a long straight, a hairpin and the fast Parabólica onto the line.',
+  },
+  jacarepagua: {
+    name: 'Jacarepaguá', real: true, theme: 'harbour', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.jacarepagua,
+    blurb: 'By the lagoon in Rio: long fast curves and heat.',
+  },
+  jeddah: {
+    name: 'Jeddah', real: true, style: 'street', theme: 'harbour', halfWidth: 6, maxWall: 8, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.jeddah,
+    blurb: 'Along the Red Sea: the fastest street circuit, flat-out sweeps between the walls.',
+  },
+  miami: {
+    name: 'Miami', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.miami,
+    blurb: 'Round the stadium: long straights and a tight chicane under the motorway.',
+  },
+  losail: {
+    name: 'Lusail', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.losail,
+    blurb: 'In the desert north of Doha: medium and fast corners one after another.',
+  },
+  madring: {
+    name: 'Madring', real: true, theme: 'downs', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.madring,
+    blurb: 'Madrid\'s new street circuit round the IFEMA: a steeply banked long left, La Monumental.',
+  },
+  lasvegas: {
+    name: 'Las Vegas', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.lasvegas,
+    blurb: 'Down the Strip at night: very long straights between the casinos.',
+  },
+  indianapolis: {
+    name: 'Indianapolis', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.indianapolis,
+    blurb: 'The road course inside the oval: the infield, then the banked last corner onto the main straight.',
+  },
+  buenosaires: {
+    name: 'Buenos Aires', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.buenosaires,
+    blurb: 'In a city park: long fast curves and a hairpin.',
+  },
+  kyalami: {
+    name: 'Kyalami', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.kyalami,
+    blurb: 'Up on the highveld near Johannesburg: up and down, fast and flowing.',
+  },
+  watkinsglen: {
+    name: 'Watkins Glen', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...REAL_OUTLINES.watkinsglen,
+    blurb: 'In the woods of upstate New York: the Esses, the back straight and the Boot.',
+  },
 });
 // every circuit carries its key as `id`
 for (const [id, c] of Object.entries(CIRCUITS)) /** @type {{ id: string }} */ (/** @type {unknown} */ (c)).id = id;

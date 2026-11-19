@@ -136,6 +136,8 @@ console.log(`QSS on the optimised line: ${fmt(best)}  (${evals} evaluations, top
 if (args.includes('--write-line') || args.includes('--write-alien')) {
   const entry = { N, step: STEP, margin, lap: +best.toFixed(3), offsets: [...ctrl].map(v => +v.toFixed(3)) };
   const tables = { RACING_LINES: { ...RACING_LINES }, ALIEN_LINES: { ...(ALIEN_LINES || {}) } };
+  // (LINE_OUT=dir: this line alone to dir/<class>.<table>.<circuit>.json, for runs in parallel; tools/merge-lines.mjs adds them)
+  if (process.env.LINE_OUT) { fs.writeFileSync(`${process.env.LINE_OUT}/${cls.id}.${args.includes('--write-alien') ? 'ALIEN_LINES' : 'RACING_LINES'}.${id}.json`, JSON.stringify(entry)); process.exit(0); }
   tables[args.includes('--write-alien') ? 'ALIEN_LINES' : 'RACING_LINES'][id] = entry;
   const body = t => Object.entries(t).sort(([a], [b]) => a.localeCompare(b))
     .map(([k, l]) => `  ${k}: { N: ${l.N}, step: ${l.step}, margin: ${l.margin}, lap: ${l.lap},\n    offsets: [${l.offsets.join(', ')}] },`).join('\n');

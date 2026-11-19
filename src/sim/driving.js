@@ -10,7 +10,7 @@ import { clamp, wrapA, wrapIdx } from './math.js';
 import { progress } from './race.js';
 import { afterMove } from './motion.js';
 import { stepChassis, steerLock, driftAngle } from './chassis.js';
-import { G, slipstream, cornerSpeed, brakeLimit, brakeMax, lateralGrip } from './vehicle.js';
+import { G, slipstream, cornerSpeed, brakeLimit, brakeMax, lateralGrip, driveAccel, rpmAt, tyreGrip } from './vehicle.js';
 import { brakeLimitAt } from './elevation.js';
 import { checkPitEntry, stepPit, updateWear, aiWantsPit, drivePitLane, pitLimit, pitThrottle } from './pit.js';
 import { updateActiveAero } from './active-aero.js';
@@ -152,6 +152,14 @@ function feelPedals(c, thr, brk, dt) {
     // (thr here is torque, c.thr the pedal: the pedal's rise as torque, engine.pedalMap; 2026-11-09: compared as it was,
     // the limit compounded step by step, 0.23 → 0.76 of pedal in 30 ms out of a slow corner, and the rear let go)
     thr = Math.min(thr, T[g] * Math.max(F.floor, Math.sqrt(1 - lat * lat)), FM.pow(Math.min(1, c.thr + F.rise * dt), c.spec.cls.car.engine.pedalMap));
+    // (2026-11-18, the real circuits' 20 m hairpins in 1st: it learns each gear's cap only by spinning once, and in 1st half
+    // the torque is already more than the rears hold while still turning) what a driver knows of the low gears: the torque
+    // the rears can take, their grip × what the cornering leaves / the full drive in this gear here × F.gripThr
+    if (F.gripThr && g > 0 && !c.spec.cls.car.motor) {
+      const v = Math.max(Math.abs(c.v), 1), sp = c.spec, drive = driveAccel(Math.max(rpmAt(v, g, sp), sp.cls.car.engine.idle), g, sp);
+      const CH = sp.cls.chassis, rear = tyreGrip(G + sp.dfK * v * v, sp) * (1 - CH.frontWeight) * CH.longGrip * rk;
+      if (drive > 0) thr = Math.min(thr, Math.max(F.floor, F.gripThr * rear * Math.sqrt(Math.max(0, 1 - lat * lat)) / drive));
+    }
     // sliding: only a touch of throttle until the car points where it goes again
     const drift = Math.abs(driftAngle(c));
     if (drift > F.slideDrift) thr = Math.min(thr, F.floor * clamp(1 - (drift - F.slideDrift) / F.slideDrift, 0, 1));

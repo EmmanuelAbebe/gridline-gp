@@ -28,6 +28,7 @@ const choiceLabel = (key, v) => RACE_SETUP.choices[key]?.find(c => c[0] === v)?.
 
 export function createStartMenu(ctx) {
   const { game } = ctx, root = $('startOv');
+  const CONT_DOTS_MAX = 14;
   let page = null, step = 0, compare = false;    // page: null = home, 'race' | 'trial' | 'board'; compare: the CAR step's
   const ids = Object.keys(SIM.CIRCUITS);
 
@@ -39,8 +40,11 @@ export function createStartMenu(ctx) {
     b.onclick = () => ctx.switchTrack(id);
     circList.append(b);
   }
-  // the Continue tile's circuit picker: a dot per circuit (the arrows: screens.js bindSetup, #trackStep)
-  for (const id of ids) {
+  // the Continue tile's circuit picker: a dot per circuit (the arrows: screens.js bindSetup, #trackStep); with more circuits
+  // than fit (49 since 2026-11-18) a count instead, "12 / 49"
+  const countOnly = ids.length > CONT_DOTS_MAX;
+  if (countOnly) $('contDots').classList.add('count');
+  for (const id of countOnly ? [] : ids) {
     const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', SIM.CIRCUITS[id].name); b.dataset.id = id;
     b.onclick = () => ctx.switchTrack(id);
     $('contDots').append(b);
@@ -139,7 +143,8 @@ export function createStartMenu(ctx) {
   function showMap(id) {
     if (id === shownMap) return;
     const box = $('contMaps'), cur = box.lastElementChild, d = OUTLINES[id].d;
-    for (const b of $('contDots').children) b.setAttribute('aria-current', String(b.dataset.id === id));
+    if (countOnly) $('contDots').textContent = `${ids.indexOf(id) + 1} / ${ids.length}`;
+    else for (const b of $('contDots').children) b.setAttribute('aria-current', String(b.dataset.id === id));
     const calm = !shownMap || root.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches;
     let dir = (ids.indexOf(id) - ids.indexOf(shownMap) + ids.length) % ids.length;
     dir = dir > ids.length / 2 ? -1 : 1;

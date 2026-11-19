@@ -74,14 +74,14 @@ model and deterministic maths, without the stick smoother, the keyboard parts or
 > COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 > OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## Real circuits (Monza, Monaco)
+## Real circuits (all 40 in the dataset)
 
 The circuits' outlines and heights (src/sim/circuits-real.js, made by tools/real-circuits.mjs) are smoothed, resampled
 and started at the real start line; the game draws its own roads, kerbs, walls and scenery round them. Circuit names are
 used only to say which real circuit a layout follows; the game is not associated with or endorsed by the circuits, Formula
 One or Formula E.
 
-- Monza and Monaco: outlines from "f1-circuits" by Tomislav Bacinger (https://github.com/bacinger/f1-circuits), unofficial
+- Every real circuit's outline: from "f1-circuits" by Tomislav Bacinger (https://github.com/bacinger/f1-circuits), unofficial
   data, under the MIT License:
 
 > Copyright (c) 2019-2025 Tomislav Bacinger
@@ -99,7 +99,10 @@ One or Formula E.
 > COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 > OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-- Heights: the shape from EU-DEM v1.1 (© European Union, Copernicus Land Monitoring Service), read through OpenTopoData
-  (https://www.opentopodata.org), scaled to each circuit's official height range (Monaco 42 m, Monza 12.8 m, as published by
-  Formula 1); Monaco's harbour section (tunnel exit to the line) is set by hand to harbour level, where the elevation data
-  reads the buildings. Start lines and Monaco's tunnel are placed from the outlines' own shape.
+- Heights: from terrain data read through OpenTopoData (https://www.opentopodata.org): in Europe and Turkey EU-DEM v1.1
+  (© European Union, Copernicus Land Monitoring Service), in the United States the USGS National Elevation Dataset (public
+  domain), elsewhere NASA SRTM (public domain). Where Formula 1 publishes a circuit's height range ("Highs and lows", 2016:
+  21 circuits) the profile is scaled to it; elsewhere the data's own. Monaco's profile is set by hand at its corners, where
+  the data reads the rooftops; Suzuka's bridge is added by hand (the data reads the ground under it); two legs of Baku that
+  share a boulevard are moved apart by about 2 m so both roads are 12 m wide. Start lines and Monaco's tunnel are placed
+  from the outlines' own shape.

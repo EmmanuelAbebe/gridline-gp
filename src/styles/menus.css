@@ -275,6 +275,7 @@ table.res small{color:var(--muted);font-weight:500}
 .mn .cont-pick > button{width:36px;height:36px;padding:0;background:transparent;border:0;color:var(--text);font-size:22px}
 .mn .cont-pick > button:hover{color:var(--amber)}
 .cont-dots{display:flex;align-items:center}
+.cont-dots.count{min-width:64px;justify-content:center;font-variant-numeric:tabular-nums;color:var(--ink-2,#9aa3ad);font-size:13px}
 .mn .cont-dots button{width:12px;height:24px;padding:0;background:transparent;border:0;display:flex;align-items:center;justify-content:center}
 .cont-dots button::before{content:'';width:6px;height:6px;border-radius:3px;background:#3a424d;transition:width .25s ease}
 .cont-dots button[aria-current="true"]{width:24px}

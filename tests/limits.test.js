@@ -7,7 +7,7 @@ import { SIM as S } from '../src/sim/index.js';
 import { updateLimits } from '../src/sim/limits.js';
 import { DT, run, seeded, aiDriver } from './helpers.js';
 
-const T = S.track, { N, PX, PZ, NX, NZ, CK, K, HW, KERB_K } = T, L = S.LIMITS;
+const T = S.track, { N, PX, PZ, NX, NZ, CK, HW, KERB_K } = T, L = S.LIMITS;
 
 // A driver that aims `inside` metres past the inside edge (the white line) of every corner (the centre line elsewhere),
 // with its inner tyres' inside edge at that distance, at ≤ 25 m/s.
