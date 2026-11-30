@@ -77,9 +77,10 @@ model and deterministic maths, without the stick smoother, the keyboard parts or
 ## Real circuits (all 40 in the dataset)
 
 The circuits' outlines and heights (src/sim/circuits-real.js, made by tools/real-circuits.mjs) are smoothed, resampled
-and started at the real start line; the game draws its own roads, kerbs, walls and scenery round them. Circuit names are
-used only to say which real circuit a layout follows; the game is not associated with or endorsed by the circuits, Formula
-One or Formula E.
+and started at the real start line; the game draws its own roads, kerbs, walls and scenery round them. Each circuit is named
+after its town or city only (Spielberg, Austin, Abu Dhabi …): no venue brands, sponsors' or people's names, and no event
+names; the game is not associated with or endorsed by the circuits, Formula One or Formula E. Players can hide them all
+(circuit step: Real circuits HIDE).
 
 - Every real circuit's outline: from "f1-circuits" by Tomislav Bacinger (https://github.com/bacinger/f1-circuits), unofficial
   data, under the MIT License:
@@ -102,7 +103,8 @@ One or Formula E.
 - Heights: from terrain data read through OpenTopoData (https://www.opentopodata.org): in Europe and Turkey EU-DEM v1.1
   (© European Union, Copernicus Land Monitoring Service), in the United States the USGS National Elevation Dataset (public
   domain), elsewhere NASA SRTM (public domain). Where Formula 1 publishes a circuit's height range ("Highs and lows", 2016:
-  21 circuits) the profile is scaled to it; elsewhere the data's own. Monaco's profile is set by hand at its corners, where
+  21 circuits) the profile is scaled to it; elsewhere the data's own. SRTM heights are smoothed (it is a surface model:
+  trees and roofs read as hills) and no slope is steeper than 10 %. Monaco's profile is set by hand at its corners, where
   the data reads the rooftops; Suzuka's bridge is added by hand (the data reads the ground under it); two legs of Baku that
   share a boulevard are moved apart by about 2 m so both roads are 12 m wide. Start lines and Monaco's tunnel are placed
   from the outlines' own shape.

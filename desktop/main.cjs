@@ -341,6 +341,14 @@ async function smokeTest(win) {
   await win.webContents.executeJavaScript(`document.querySelector('#raceSteps [data-step="1"]').click()`);
   await new Promise(r => setTimeout(r, 300));
   fs.writeFileSync(smokeOut.replace(/(\.png)?$/, '-menu-circuit.png'), (await capture(win)).toPNG());
+  // Real circuits HIDE: only Gridline's own in the list, the Continue tile's count follows; SHOW again
+  info.menu.real = await win.webContents.executeJavaScript(`(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), seg = document.getElementById('realSeg'), shown = () => [...document.querySelectorAll('#circuitList button')].filter(b => !b.hidden).length;
+    const all = shown(); seg.querySelector('[data-v="off"]').click(); await wait(200);
+    const own = shown(), count = document.getElementById('contDots').textContent;
+    seg.querySelector('[data-v="on"]').click(); await wait(200);
+    return { all, own, count, back: shown() };
+  })()`);
   await win.webContents.executeJavaScript(`document.getElementById('raceBack').click()`);
   // start a race: lights take about 5-7 s, so after 9 s the race clock must be running; second screenshot in-race
   await win.webContents.executeJavaScript(`document.getElementById('startBtn').click()`);

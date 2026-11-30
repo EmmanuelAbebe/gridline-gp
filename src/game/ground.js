@@ -22,6 +22,8 @@ export const GROUND = Object.freeze({
   bridgeGap: 6, bridgeReach: 34,   // m of height between two parts of the track that makes the upper one a bridge; how far past
                                    // the lower road's barriers the bridge reaches (its earth banks start there)
   cell: 40,
+  capReach: 9,                     // a real circuit: m past a road's barrier within which the ground never rises above that road
+                                   // (> the terrain grid's diagonal, so no triangle reaches over it); retaining walls where it drops
 });
 
 // smooth value noise (deterministic: the same hills every time)
@@ -111,7 +113,7 @@ export function createGround(track) {
     if (!cand.length) return far + noise;
     dmin = Math.sqrt(dmin);
     const rough = noise * SIM.smoothstep((dmin - G.noiseFrom) / (G.noiseFull - G.noiseFrom));
-    let wsum = 1 / (R * R), hsum = wsum * (far + rough);
+    let wsum = 1 / (R * R), hsum = wsum * (far + rough), cap = Infinity;
     for (let k = 0; k < cand.length; k += 2) {
       const i = cand[k], d2 = cand[k + 1]; if (d2 > (dmin + G.band) ** 2) continue;
       const d = Math.sqrt(d2);
@@ -122,11 +124,14 @@ export function createGround(track) {
       // meets the flat run-off, and would poke up through the kerb there)
       const h = a <= reach ? edge - (a < track.HW ? G.under + G.deep * Math.abs(Math.tan(E.BANK[i])) : a <= wall + 0.5 ? G.under : 0)
         : edge + (far + rough - edge) * SIM.smoothstep((a - reach) / G.blend);
+      // (a real circuit: two parts of the track at different heights close together (Monaco's hairpin, beside Suzuka's
+      // bridge): the slope between them rose over the lower road and its run-off; now it stops at a retaining wall)
+      if (track.real && a <= wall + G.capReach && Math.abs(along) <= track.ds * G.every * 1.5) cap = Math.min(cap, edge - (a <= wall + 0.5 ? G.under : 0));
       const u = Math.max(0, Math.hypot(Math.max(0, a - wall), along) - G.keep);
       const w = SIM.smoothstep(Math.min(R - d, dmin + G.band - d) / G.fade) / (u * u + 0.01);
       wsum += w; hsum += w * h;
     }
-    return hsum / wsum;
+    return Math.min(hsum / wsum, cap);
   }
   // inside the barriers of a part of the track that is not a bridge (where a bridge's pillar mustn't stand)
   const inside = (x, z) => { const [bi] = nearest(x, z, 60); if (bi < 0) return false;

@@ -324,6 +324,9 @@ table.res small{color:var(--muted);font-weight:500}
 .mn-map{flex:1;min-height:160px;width:100%;background:#0f1319;border:1px solid #1e242d;border-radius:3px}
 .mn-map .over{fill:none;stroke:#e8eae6;stroke-width:1.6;stroke-linejoin:round}
 .mn-map rect{fill:var(--amber)}
+.mn-circside{display:flex;flex-direction:column;gap:8px;min-height:0}
+.mn-realtog{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mn-realtog .seg button{min-height:34px;padding:0 12px;font-size:13px}
 .mn-circlist{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
 .mn-circlist button{display:flex;align-items:center;gap:12px;padding:4px 12px;min-height:46px;background:#12161c;border:2px solid #1e242d;border-radius:3px;text-align:left}
 .mn-circlist button:hover{border-color:#5b6470}

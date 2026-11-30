@@ -30,11 +30,12 @@ export function createStartMenu(ctx) {
   const { game } = ctx, root = $('startOv');
   const CONT_DOTS_MAX = 14;
   let page = null, step = 0, compare = false;    // page: null = home, 'race' | 'trial' | 'board'; compare: the CAR step's
-  const ids = Object.keys(SIM.CIRCUITS);
+  // the circuits on offer: every one, or with Real circuits HIDE (prefs.realCircuits) only Gridline's own
+  const allIds = Object.keys(SIM.CIRCUITS), shown = () => allIds.filter(id => ctx.game.prefs.realCircuits !== false || !SIM.CIRCUITS[id].real);
 
   // ---- the circuit list (step 1) and the rules (step 3): built once ----
   const circList = $('circuitList');
-  for (const id of ids) {
+  for (const id of allIds) {
     const b = el('button'); b.type = 'button'; b.dataset.id = id; b.setAttribute('role', 'radio');
     b.append(svgPath(OUTLINES[id].d), el('b', '', SIM.CIRCUITS[id].name), el('small', '', OUTLINES[id].km.toFixed(2) + ' km'));
     b.onclick = () => ctx.switchTrack(id);
@@ -42,9 +43,9 @@ export function createStartMenu(ctx) {
   }
   // the Continue tile's circuit picker: a dot per circuit (the arrows: screens.js bindSetup, #trackStep); with more circuits
   // than fit (49 since 2026-11-18) a count instead, "12 / 49"
-  const countOnly = ids.length > CONT_DOTS_MAX;
+  const countOnly = allIds.length > CONT_DOTS_MAX;
   if (countOnly) $('contDots').classList.add('count');
-  for (const id of countOnly ? [] : ids) {
+  for (const id of countOnly ? [] : allIds) {
     const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', SIM.CIRCUITS[id].name); b.dataset.id = id;
     b.onclick = () => ctx.switchTrack(id);
     $('contDots').append(b);
@@ -129,7 +130,9 @@ export function createStartMenu(ctx) {
     $('raceMap').setAttribute('d', O.d); $('raceMapU').setAttribute('d', O.d);
     $('raceMapSvg').setAttribute('aria-label', `Map of ${name}`);
     $('raceMapStart').setAttribute('x', O.start[0] - 1.2); $('raceMapStart').setAttribute('y', O.start[1] - 3.5);
-    for (const b of circList.children) b.setAttribute('aria-checked', String(b.dataset.id === T.id));
+    const real = ctx.game.prefs.realCircuits !== false;
+    for (const b of circList.children) { b.setAttribute('aria-checked', String(b.dataset.id === T.id)); b.hidden = !real && SIM.CIRCUITS[b.dataset.id].real; }
+    for (const b of $('realSeg').children) b.setAttribute('aria-pressed', String((b.dataset.v === 'on') === real));
     // step 4: the rules
     for (const [key, [name, small]] of Object.entries(ruleText)) [name.textContent, small.textContent] = ruleWords(key, playerClass());
     for (const seg of ruleRows.querySelectorAll('.seg')) for (const b of seg.children) b.setAttribute('aria-pressed', String(b.dataset.v === String(s[seg.dataset.key])));
@@ -143,6 +146,7 @@ export function createStartMenu(ctx) {
   function showMap(id) {
     if (id === shownMap) return;
     const box = $('contMaps'), cur = box.lastElementChild, d = OUTLINES[id].d;
+    const ids = shown();
     if (countOnly) $('contDots').textContent = `${ids.indexOf(id) + 1} / ${ids.length}`;
     else for (const b of $('contDots').children) b.setAttribute('aria-current', String(b.dataset.id === id));
     const calm = !shownMap || root.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -204,7 +208,13 @@ export function createStartMenu(ctx) {
   $('raceNow').onclick = () => ctx.start();
   $('trialGo').onclick = () => ctx.start();
   for (const b of document.querySelectorAll('[data-circ]')) b.onclick = () => circuit(+b.dataset.circ);
-  function circuit(d) { const i = ids.indexOf(ctx.track().id); ctx.switchTrack(ids[(i + d + ids.length) % ids.length]); }
+  function circuit(d) { const ids = shown(), i = ids.indexOf(ctx.track().id); ctx.switchTrack(ids[(i < 0 ? (d > 0 ? -1 : 0) : i + d + ids.length) % ids.length]); }
+  // Real circuits SHOW / HIDE: hiding them while one is picked moves to the first of Gridline's own
+  function realCircuits(on) {
+    ctx.setPref('realCircuits', on); shownMap = null;
+    if (!on && SIM.CIRCUITS[ctx.track().id].real) ctx.switchTrack(shown()[0]); else refresh();
+  }
+  for (const b of $('realSeg').children) b.onclick = () => realCircuits(b.dataset.v === 'on');
   // B / Escape: a step back, a page back home
   function back() {
     if (page === 'race' && step > 0) { goStep(step - 1); return true; }

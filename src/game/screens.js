@@ -63,8 +63,9 @@ export const Screens = (() => {
         }
       }
       for (const b of $('trackStep').querySelectorAll('button')) b.addEventListener('click', () => {
-        const i = circuits.findIndex(c => c.id === setup.track), n = circuits.length;
-        setup.track = circuits[(i + +b.dataset.d + n) % n].id; change();
+        const list = typeof circuits === 'function' ? circuits() : circuits, d = +b.dataset.d, n = list.length;
+        const i = list.findIndex(c => c.id === setup.track);
+        setup.track = list[i < 0 ? (d > 0 ? 0 : n - 1) : (i + d + n) % n].id; change();
       });
       stepper($('carsStep'), d => { setup.cars = Math.min(maxCars, Math.max(1, setup.cars + d)); });
       stepper($('amountStep'), d => {

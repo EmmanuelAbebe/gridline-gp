@@ -23,6 +23,7 @@ const checks = [
     ...(r.classRace.model === '2026' ? [['Formula E: the halo\'s attack-mode LEDs lit', r.classRace.halo > 10]] : [])] : []),
   // the class picker: race weekend's CAR step (the picked car's numbers, COMPARE = both), the garage's Car tab
   ['race weekend: CAR is the first of five steps', r.menu?.steps?.length === 5 && r.menu.steps[0] === (fe ? 'GP ELECTRIC' : 'GP HYBRID')],
+  ['Real circuits HIDE: only Gridline\'s own listed and counted, SHOW brings them back', r.menu?.real && r.menu.real.own > 0 && r.menu.real.own < r.menu.real.all && r.menu.real.count.endsWith('/ ' + r.menu.real.own) && r.menu.real.back === r.menu.real.all],
   ['CAR step: your car\'s numbers, COMPARE both', r.menu?.car?.one === '12 rows × 1' && r.menu.car.compare === '12 rows × 2' && r.menu.car.list.length === 2],
   ['garage opens on the Car tab, your car marked', r.garage?.car?.tab === 'Car' && r.garage.car.cards.join() === 'GP HYBRID*,GP ELECTRIC'],
   ['10 cars racing', r.race?.cars === 10],

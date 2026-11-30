@@ -416,7 +416,7 @@ export const AI_CAR = Object.freeze({
     // with no ABS / traction control (the player's assists, createRace aiAssists; 2026-10-24): where it differs, the most
     // that stays clean with active aero on and off (Saltcross cut corners at 1.14)
     paceOff: Object.freeze({ default: 1.10, hautvale: 1.01, cantera: 1.04, saltcross: 1.02, marrow: 1.14, northfold: 1.07, monaco: 1.02, monza: 1.07,
-      bahrain: 1.04, madring: 1.02, buenosaires: 1.07, cota: 1.04, losail: 1.07, magnycours: 1.07, miami: 1.07, nurburgring: 1.04, paulricard: 1.07, portimao: 1.07, sepang: 1.07, shanghai: 1.02, silverstone: 1.07, suzuka: 1.04, yasmarina: 1.04, zandvoort: 1.07 }),
+      bahrain: 1.04, madring: 1.02, buenosaires: 1.07, cota: 1.04, losail: 1.07, magnycours: 1.07, miami: 1.07, nurburgring: 1.04, paulricard: 1.07, portimao: 1.07, sepang: 1.05, shanghai: 1.02, silverstone: 1.07, suzuka: 1.04, yasmarina: 1.04, zandvoort: 1.07 }),
   }),
   lines: Object.freeze({ racing: RACING_LINES, alien: ALIEN_LINES }),
   // defending (driving.js racecraft): only into corners whose apex is slower than this (m/s) on its line; the F1 into any

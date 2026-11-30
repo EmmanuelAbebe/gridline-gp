@@ -188,14 +188,14 @@ export const CIRCUITS = Object.freeze({
     blurb: 'Down to La Source, through Eau Rouge and up Raidillon, the Kemmel straight, Pouhon and the Bus Stop: 102 m of climb in the Ardennes.',
   },
   redbullring: {
-    name: 'Red Bull Ring', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Spielberg', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.redbullring,
     blurb: 'A short lap in the Styrian hills: three heavy stops uphill and down, then two fast rights back to the line.',
   },
   interlagos: {
     name: 'Interlagos', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.interlagos,
-    blurb: 'Anticlockwise in a bowl: the Senna S down the hill, the infield, and the long climb past the pits.',
+    blurb: 'Anticlockwise in a bowl: the S-bends down the hill, the infield, and the long climb past the pits.',
   },
   suzuka: {
     name: 'Suzuka', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
@@ -208,12 +208,12 @@ export const CIRCUITS = Object.freeze({
     blurb: 'Twisty and dusty in a valley outside Budapest: one straight and corner after corner.',
   },
   cota: {
-    name: 'Circuit of the Americas', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Austin', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.cota,
     blurb: 'Up the hill to the hairpin at turn 1, the esses, the long back straight and a stadium section.',
   },
   barcelona: {
-    name: 'Barcelona-Catalunya', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Barcelona', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.barcelona,
     blurb: 'Every kind of corner: the long right at turn 3, Campsa over the crest and the last fast sweep.',
   },
@@ -238,7 +238,7 @@ export const CIRCUITS = Object.freeze({
     blurb: 'An old airfield: Copse, Maggotts, Becketts and Chapel flat out, Stowe and Club.',
   },
   yasmarina: {
-    name: 'Yas Marina', real: true, theme: 'harbour', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Abu Dhabi', real: true, theme: 'harbour', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.yasmarina,
     blurb: 'Round the marina and under the hotel: long straights, a twisty last sector.',
   },
@@ -248,12 +248,12 @@ export const CIRCUITS = Object.freeze({
     blurb: 'The ever-tightening snail of turn 1 and the longest back straight into a hairpin.',
   },
   singapore: {
-    name: 'Marina Bay', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Singapore', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.singapore,
     blurb: 'Through the city at night: wall-lined right angles, a bridge and the bay.',
   },
   montreal: {
-    name: 'Gilles-Villeneuve', real: true, style: 'street', theme: 'woods', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Montréal', real: true, style: 'street', theme: 'woods', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.montreal,
     blurb: 'On an island in the St Lawrence: chicanes, a hairpin, the long straight and the wall of champions.',
   },
@@ -263,12 +263,12 @@ export const CIRCUITS = Object.freeze({
     blurb: 'Through the forest to the hairpin, back up to the stadium.',
   },
   mexico: {
-    name: 'Hermanos Rodríguez', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Mexico City', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.mexico,
     blurb: 'At 2,200 m the air is thin: a huge straight, the esses and the stadium through the old Peraltada.',
   },
   melbourne: {
-    name: 'Albert Park', real: true, style: 'street', theme: 'woods', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Melbourne', real: true, style: 'street', theme: 'woods', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.melbourne,
     blurb: 'Round the lake in Albert Park: quick, smooth and lined with walls.',
   },
@@ -278,14 +278,14 @@ export const CIRCUITS = Object.freeze({
     blurb: 'Round the Olympic park by the Black Sea: a long curving turn 3 and right angles.',
   },
   paulricard: {
-    name: 'Paul Ricard', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Le Castellet', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.paulricard,
     blurb: 'In the Provence hills: the Mistral straight, broken by a chicane, and Signes flat out.',
   },
   nurburgring: {
-    name: 'Nürburgring', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Nürburg', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.nurburgring,
-    blurb: 'The modern Grand Prix track in the Eifel: up and down, the Mercedes Arena and the last chicane.',
+    blurb: 'The modern Grand Prix track in the Eifel: up and down, the stadium section and the last chicane.',
   },
   imola: {
     name: 'Imola', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
@@ -303,7 +303,7 @@ export const CIRCUITS = Object.freeze({
     blurb: 'In the Tuscan hills: a long straight over a crest into San Donato, then fast sweeping corners.',
   },
   istanbul: {
-    name: 'Istanbul Park', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Istanbul', real: true, theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.istanbul,
     blurb: 'Anticlockwise on a hillside: the drop into turn 1 and the four-apex turn 8.',
   },
@@ -343,7 +343,7 @@ export const CIRCUITS = Object.freeze({
     blurb: 'In the desert north of Doha: medium and fast corners one after another.',
   },
   madring: {
-    name: 'Madring', real: true, theme: 'downs', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Madrid', real: true, theme: 'downs', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.madring,
     blurb: 'Madrid\'s new street circuit round the IFEMA: a steeply banked long left, La Monumental.',
   },

@@ -254,6 +254,24 @@ export function buildWorld(parent, track, drivers) {
     // sausage kerb face (it stands up)
     ribbon(i => (side ? 1 : -1) * R.kerb[i], 0, 0.11, i => R.sausage[i], { colorFn: () => COLORS.sausage[1] });
     buildBarriers(side, R);
+    if (track.real && elev) retainingWall(side, R);
+  }
+
+  // a real circuit's retaining wall: where the ground behind a barrier lies lower than the road (another part of the
+  // track below it, ground.js capReach), a concrete face from the barrier's foot down to the ground
+  function retainingWall(side, R) {
+    const s = side ? 1 : -1, pos = [], lat = i => s * (R.wall[i] + 1.0);
+    const drop = i => { const l = lat(i); return hy(i, l) - land.at(PX[i] + NX[i] * l, PZ[i] + NZ[i] * l); };
+    const D = Float32Array.from({ length: N }, (_, i) => drop(i));
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N; if (Math.max(D[i], D[j]) < 0.4 || R.cls[i] >= 253) continue;
+      const li = lat(i), lj = lat(j), ax = PX[i] + NX[i] * li, az = PZ[i] + NZ[i] * li, bx = PX[j] + NX[j] * lj, bz = PZ[j] + NZ[j] * lj;
+      const ta = hy(i, li), tb = hy(j, lj), ba = ta - Math.max(0, D[i]) - 0.3, bb = tb - Math.max(0, D[j]) - 0.3;
+      pos.push(ax, ta, az, bx, tb, bz, ax, ba, az, ax, ba, az, bx, tb, bz, bx, bb, bz);
+    }
+    if (!pos.length) return;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    scene.add(new THREE.Mesh(g, lambert({ color: COLORS.concrete, side: THREE.DoubleSide })));
   }
 
   // concrete wall + debris fence along at(d) (signed m from the centre line, d = how far behind the face) where include(i)

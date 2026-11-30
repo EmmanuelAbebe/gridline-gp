@@ -173,6 +173,7 @@ export const PREFS = Object.freeze({
     rearLights: 'real',  // the cars' rear lights (car-glb.js REAR_LIGHTS): real (energy / limiter) / realBrake (+ hard braking) / brake (brake lights)
     garageDriver: false, // the driver sitting in the garage's car (the Look tab's Driver row; races always have one)
     lightLook: 'led',    // their look: led (LED dots, a tight halo) / ledLight (+ the two nearest light the car and road: Quality only)
+    realCircuits: true,  // the real-world circuits (circuits.js real: true) in the circuit pickers; off = only Gridline's own
     pauseOnBlur: true,
     updateCheck: true,   // the start menu says when a newer version is on GitHub (desktop app only; desktop/update-check.cjs)   // the race pauses when the game window loses focus (alt-tab) or is hidden
     controller: 'auto',  // the device that drives: 'auto' (phone, then a standard pad, then any) or a device key (controllers.js)

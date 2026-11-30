@@ -1745,7 +1745,20 @@ solo start; `GRIDLINE_SMOKE_GHOST=file` loads that ghost and screenshots `out-gh
   Montreal, Red Bull Ring, Suzuka, Interlagos); invented circuits' assists-off LEGEND laps ±0.2 s, Cobalt / Monaco +1 s, the
   launch unchanged; sim-trace identical (its AI has TC). Known: LEGEND slides (caught) out of Kyalami's tightening 3.7 km
   corner on cold tyres (tyre-temp.test.js allows it). Tests ~3.7 min. The Continue tile shows "n / 49" instead of a dot per
-  circuit (> 14). Formula E: no permissive layout data (OSM only); waiting on the user.
+  circuit (> 14). Formula E: no permissive layout data (OSM only); dropped for our own circuits (round 5).
+- Round 5 (2026-11-30; user: Mexico / Monaco "make mountain into the track", Suzuka's first turns "a bit more aggressive than
+  real life"; then "keep the current circuits with a toggle real circuits (keep in mind licensing with their naming)"):
+  ground.js on a real circuit never rises above a road within `capReach` 9 m of its barrier (the slope between two parts at
+  different heights came over the lower road: Monaco's hairpin up to 3 m, beside Suzuka's bridge, run-offs at Interlagos /
+  Buenos Aires up to 7 m); world.js `retainingWall` = a concrete face from the barrier down to the ground where it then
+  drops (scratch audit: terrain mesh vs road / run-off, 0 everywhere now). Invented circuits unchanged (track.real only).
+  SRTM circuits: prep.mjs smooths the keys before scaling to an official climb too and limits every slope to 10 %
+  (MAX_GRADE; Suzuka 13.7 → 10 %, Buenos Aires `smooth` 8 passes: a park under trees). sim-trace changed only for the 15
+  SRTM circuits it moved; ALIEN paceOff sepang 1.07 → 1.05. Names = the town or city only (Spielberg, Austin, Abu Dhabi,
+  Singapore, Montréal, Mexico City, Le Castellet, Istanbul, Nürburg, Madrid, Barcelona, Melbourne), no venue brands,
+  sponsors' or people's names (blurbs too: no "Senna S", "Mercedes Arena"); ids unchanged. Pref `realCircuits` (default
+  on): circuit step `#realSeg` SHOW / HIDE (start-menu.js shown(); the Continue tile's arrows and count, screens.js
+  bindSetup takes a list function); smoke checks it. Next: our own circuits, docs/circuit-design-plan.md.
 
 ## Ideas not done yet
 - Online leaderboard with replay validation: `docs/leaderboard-plan.md`. Phase 0 done 2026-10-28: replays

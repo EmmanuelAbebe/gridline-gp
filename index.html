@@ -157,7 +157,10 @@
                   <svg class="mn-map" viewBox="0 0 200 120" role="img" id="raceMapSvg" aria-label="Circuit map"><path class="under" id="raceMapU" d=""></path><path class="over" id="raceMap" d=""></path><rect id="raceMapStart" width="2.4" height="7"></rect></svg>
                   <p class="gpu" id="trackNote"></p>
                 </div>
-                <div class="mn-circlist" id="circuitList" role="radiogroup" aria-label="Circuit"></div>
+                <div class="mn-circside">
+                  <div class="mn-realtog"><span>Real circuits</span><div class="seg" id="realSeg" role="group" aria-label="Real circuits"><button type="button" data-v="on">SHOW</button><button type="button" data-v="off">HIDE</button></div></div>
+                  <div class="mn-circlist" id="circuitList" role="radiogroup" aria-label="Circuit"></div>
+                </div>
               </div>
             </div>
             <div class="mn-step" data-step="2" hidden>

@@ -715,7 +715,7 @@ menu = createStartMenu({ game, online, leaderboard: leaderboardScreen, track: ()
   openPractice: () => { practice.openHub('menu'); Screens.show('pracHub', 'prActGo'); },
   setType: t => { game.setup.type = t; renderSetup(); saveSetup(); },
   switchTrack: id => { game.setup.track = id; setTrack(id); renderSetup(); saveSetup(); }, pickClass,
-  setDriving, start: startFromMenu, openGarage, openSettings, gridNow: () => grid.forRace(),
+  setDriving, setPref, start: startFromMenu, openGarage, openSettings, gridNow: () => grid.forRace(),
   ghostName: () => ({ mine: 'your best', loaded: 'the loaded lap', online: 'the online #1' })[game.setup.ghost] ?? `the ${RACE_SETUP.choices.ghost.find(c => c[0] === game.setup.ghost)?.[1] ?? 'AI'} ghost`, playerColour: () => '#' + game.garage.livery.color.toString(16).padStart(6, '0') });
 // the start menu is what's on screen (no other screen over it): the pad's D-pad, B and LB / RB work it
 const menuOpen = () => game.phase === PHASE.MENU && Screens.current() === 'start' && !SettingsScreen.open && !InputMonitor.open && !analysis.open && !zoneEditor.open && !Garage.open && !AppShell.quitOpen;
@@ -748,7 +748,7 @@ function saveSetup() {
   describeRecord();                 // (your record and the time trial's ghost list: the type, circuit or active aero changed)
   menu?.refresh();
 }
-const renderSetup = Screens.bindSetup(game.setup, SIM.DRIVERS.length, Object.values(SIM.CIRCUITS), saveSetup);
+const renderSetup = Screens.bindSetup(game.setup, SIM.DRIVERS.length, () => Object.values(SIM.CIRCUITS).filter(c => game.prefs.realCircuits !== false || !c.real), saveSetup);
 
 // ---- per-frame ----
 // Gear and rev lights (0..1, all lit at the shift point) from the car's drivetrain.
