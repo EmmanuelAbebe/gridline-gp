@@ -488,8 +488,13 @@ async function smokeTest(win) {
     clearInterval(feed);
     const steerHard = setInterval(() => ws.send(JSON.stringify({ s: 1, g: 1, b: 0, k: 0 })), 16);
     await new Promise(r => setTimeout(r, 1500));
-    // (the steering assist, on by default: the phone's full tilt steers through it, short of the full lock)
-    const assisted = await win.webContents.executeJavaScript(`gridlineDebug.playerState()`);
+    // (the steering assist, on by default: the phone's full tilt steers through it, short of the full lock; polled: on CI's
+    // software rendering the race can take seconds to get going again after the pause)
+    let assisted = null;
+    for (let i = 0; i < 40 && !(assisted?.padAssist && assisted.kmh > 20); i++) {
+      assisted = await win.webContents.executeJavaScript(`gridlineDebug.playerState()`);
+      if (!(assisted?.padAssist && assisted.kmh > 20)) await new Promise(r => setTimeout(r, 200));
+    }
     await new Promise(r => setTimeout(r, 1500));
     clearInterval(steerHard);
     // the phone says it was put down: the race pauses behind "Phone wheel put down" (screenshot); "I'm here" on the
