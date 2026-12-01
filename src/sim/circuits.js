@@ -248,7 +248,7 @@ export const CIRCUITS = Object.freeze({
   monza: {
     name: 'Monza', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.monza,
-    blurb: 'The temple of speed: flat out through the royal park, three chicanes, the Lesmos, Ascari and the Parabolica onto the line.',
+    blurb: 'The temple of speed: flat out through the royal park, three chicanes, the Lesmos, the fast chicane in the woods and the Parabolica onto the line.',
   },
   monaco: {
     name: 'Monaco', real: true, style: 'street', theme: 'harbour', halfWidth: 6, maxWall: 4, maxSteer: 0.4, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
@@ -258,7 +258,7 @@ export const CIRCUITS = Object.freeze({
   // the rest of the dataset (2026-11-18, user: "lets get the rest of the maps"): heights scaled to F1.com's official
   // climb where it gives one, else the terrain data's own (tools/blender/out/real-circuits/work/real-list.mjs)
   spa: {
-    name: 'Spa-Francorchamps', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Spa', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.spa,
     blurb: 'Down to La Source, through Eau Rouge and up Raidillon, the Kemmel straight, Pouhon and the Bus Stop: 102 m of climb in the Ardennes.',
   },
@@ -268,17 +268,17 @@ export const CIRCUITS = Object.freeze({
     blurb: 'A short lap in the Styrian hills: three heavy stops uphill and down, then two fast rights back to the line.',
   },
   interlagos: {
-    name: 'Interlagos', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'São Paulo', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.interlagos,
     blurb: 'Anticlockwise in a bowl: the S-bends down the hill, the infield, and the long climb past the pits.',
   },
   suzuka: {
     name: 'Suzuka', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.suzuka,
-    blurb: 'A figure of eight: the esses, Degner, the hairpin, Spoon, under the bridge to 130R and the chicane.',
+    blurb: 'A figure of eight: the esses, the two quick rights, the hairpin, Spoon, under the bridge to 130R and the chicane.',
   },
   hungaroring: {
-    name: 'Hungaroring', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Mogyoród', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.hungaroring,
     blurb: 'Twisty and dusty in a valley outside Budapest: one straight and corner after corner.',
   },
@@ -290,7 +290,7 @@ export const CIRCUITS = Object.freeze({
   barcelona: {
     name: 'Barcelona', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.barcelona,
-    blurb: 'Every kind of corner: the long right at turn 3, Campsa over the crest and the last fast sweep.',
+    blurb: 'Every kind of corner: the long right at turn 3, the blind right over the crest and the last fast sweep.',
   },
   baku: {
     name: 'Baku', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
@@ -360,7 +360,7 @@ export const CIRCUITS = Object.freeze({
   nurburgring: {
     name: 'Nürburg', real: true, theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.nurburgring,
-    blurb: 'The modern Grand Prix track in the Eifel: up and down, the stadium section and the last chicane.',
+    blurb: 'The modern track in the Eifel: up and down, the stadium section and the last chicane.',
   },
   imola: {
     name: 'Imola', real: true, theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
@@ -398,7 +398,7 @@ export const CIRCUITS = Object.freeze({
     blurb: 'Near Lisbon: a long straight, a hairpin and the fast Parabólica onto the line.',
   },
   jacarepagua: {
-    name: 'Jacarepaguá', real: true, theme: 'harbour', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Rio de Janeiro', real: true, theme: 'harbour', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.jacarepagua,
     blurb: 'By the lagoon in Rio: long fast curves and heat.',
   },
@@ -420,7 +420,7 @@ export const CIRCUITS = Object.freeze({
   madring: {
     name: 'Madrid', real: true, theme: 'downs', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.madring,
-    blurb: 'Madrid\'s new street circuit round the IFEMA: a steeply banked long left, La Monumental.',
+    blurb: 'Madrid\'s new circuit round the exhibition halls: a steeply banked long left.',
   },
   lasvegas: {
     name: 'Las Vegas', real: true, style: 'street', theme: 'harbour', halfWidth: 6, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
@@ -438,7 +438,7 @@ export const CIRCUITS = Object.freeze({
     blurb: 'In a city park: long fast curves and a hairpin.',
   },
   kyalami: {
-    name: 'Kyalami', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    name: 'Midrand', real: true, theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
     ...REAL_OUTLINES.kyalami,
     blurb: 'Up on the highveld near Johannesburg: up and down, fast and flowing.',
   },

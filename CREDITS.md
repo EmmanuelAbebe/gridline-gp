@@ -49,6 +49,14 @@ and posed in the car (reclined, arms slimmed, hands on the wheel at nine steerin
 replaced by the helmet), the helmet's visor closed and tinted, the helmet and wheel cut down in triangles, textures made
 smaller. The game's own licence (LICENSE) does not cover these models: they stay under their own licences.
 
+## Libraries and fonts
+
+The game's page bundles Three.js (MIT) and the Saira, Saira Condensed and DM Sans fonts (SIL Open Font License 1.1, via
+Fontsource); the phone page bundles React, React DOM and scheduler (MIT), react-icons (MIT; its Remix Icon set under the
+Apache License 2.0), jsQR (Apache License 2.0) and Capacitor (MIT). Their copyright notices and licence texts are in
+THIRD-PARTY-LICENSES.txt, shipped with the game (made by `npm run third-party`). The desktop app's own packages (ws, qrcode,
+node-forge and their dependencies) ship with their licence files, Electron with its own.
+
 ## The steering assist for phones and pads
 
 `src/sim/steer-assist.js` (and its presets, `STEER_ASSIST` in `src/sim/tuning.js`) is adapted from
@@ -78,8 +86,8 @@ model and deterministic maths, without the stick smoother, the keyboard parts or
 
 The circuits' outlines and heights (src/sim/circuits-real.js, made by tools/real-circuits.mjs) are smoothed, resampled
 and started at the real start line; the game draws its own roads, kerbs, walls and scenery round them. Each circuit is named
-after its town or city only (Spielberg, Austin, Abu Dhabi …): no venue brands, sponsors' or people's names, and no event
-names; the game is not associated with or endorsed by the circuits, Formula One or Formula E. Players can hide them all
+after its town or city only (Spa, Spielberg, Mogyoród, São Paulo, Austin, Abu Dhabi …): no venue brands, sponsors' or people's names (in the
+descriptions too), and no event names; the game is not associated with or endorsed by the circuits, Formula One or Formula E. Players can hide them all
 (circuit step: Real circuits HIDE).
 
 - Every real circuit's outline: from "f1-circuits" by Tomislav Bacinger (https://github.com/bacinger/f1-circuits), unofficial

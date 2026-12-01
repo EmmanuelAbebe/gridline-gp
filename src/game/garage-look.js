@@ -150,7 +150,7 @@ export function createLook(ctx) {
       }), note));
     }
     body.append(el('p', 'gar-head', 'Exhaust'));
-    body.append(stack('Finish', seg(Object.entries(EXHAUSTS).map(([k, e]) => [k, e.label]), l.parts.exhaust, v => { l.parts.exhaust = v; done(); }), EXHAUSTS[l.parts.exhaust].name + (l.parts.exhaust === 'worn' ? ': as the real pipes look after a run (Inconel: straw, bronze and brown, a sooty lip).' : l.parts.exhaust === 'ti' ? ': the rainbow of a titanium road-car pipe; not what an F1 pipe does.' : '.')));
+    body.append(stack('Finish', seg(Object.entries(EXHAUSTS).map(([k, e]) => [k, e.label]), l.parts.exhaust, v => { l.parts.exhaust = v; done(); }), EXHAUSTS[l.parts.exhaust].name + (l.parts.exhaust === 'worn' ? ': as the real pipes look after a run (nickel alloy: straw, bronze and brown, a sooty lip).' : l.parts.exhaust === 'ti' ? ': the rainbow of a titanium road-car pipe; not what an F1 pipe does.' : '.')));
     const t = el('div', 'gar-chips');
     for (const [k, label] of [['foil', 'GOLD HEAT FOIL'], ['glow', 'GLOWS UNDER LOAD']]) { const b = button(label, () => { l.parts[k] = !l.parts[k]; done(); }, ''); b.setAttribute('aria-pressed', String(l.parts[k])); t.append(b); }
     body.append(t, el('p', 'note', 'Gold foil shields the bodywork round the pipe. Glows under load: the lip glows orange after a few seconds flat out and cools off the throttle. The rivals run race-worn pipes with foil.'));

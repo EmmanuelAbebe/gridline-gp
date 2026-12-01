@@ -170,8 +170,8 @@ export function validStroke(s) {
 
 // ---- parts (E2) and the exhaust (E1)
 export const EXHAUSTS = {
-  worn: { label: 'RACE-WORN', name: 'Race-worn Inconel', stops: [0xc9b27a, 0x8a6a3e, 0x5a4128, 0x3a2a1c], lip: 0x1a120c, rough: 0.55, metal: 0.7 },
-  fresh: { label: 'FRESH', name: 'Fresh Inconel', stops: [0xb9bcbf, 0xa2a5a8, 0x8d9093, 0x76797c], lip: 0x3a3c3e, rough: 0.35, metal: 0.9 },
+  worn: { label: 'RACE-WORN', name: 'Race-worn nickel alloy', stops: [0xc9b27a, 0x8a6a3e, 0x5a4128, 0x3a2a1c], lip: 0x1a120c, rough: 0.55, metal: 0.7 },
+  fresh: { label: 'FRESH', name: 'Fresh nickel alloy', stops: [0xb9bcbf, 0xa2a5a8, 0x8d9093, 0x76797c], lip: 0x3a3c3e, rough: 0.35, metal: 0.9 },
   ti: { label: 'TI TINT', name: 'Titanium heat tint', stops: [0xd8c07a, 0xa8682e, 0x6a3c8a, 0x2f5fb8], lip: 0x14203a, rough: 0.25, metal: 0.95 },
   ceramic: { label: 'CERAMIC', name: 'Ceramic coated', stops: [0xd9d8d3, 0xcfcdc7, 0xc3c1bb, 0xb5b3ad], lip: 0x2a2826, rough: 0.8, metal: 0 },
   black: { label: 'BLACK', name: 'Black coated', stops: [0x3a3b3d, 0x2e2f31, 0x252628, 0x1c1d1f], lip: 0x0a0a0b, rough: 0.6, metal: 0.2 },

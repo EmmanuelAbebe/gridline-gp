@@ -2,7 +2,30 @@
 [report what you find](https://github.com/EmmanuelAbebe/gridline-gp/issues/new?template=bug_report.yml).
 Your saved laps and settings carry over to later versions. The game tells you on its start menu when a new version is out.
 
-## New in alpha 4
+## New in alpha 5
+
+- **63 circuits.** Every real F1 circuit in an open dataset (40), each named after its town or city, with its real
+  climb and drops. Turn them off with Real circuits HIDE in the circuit step. Plus **14 of Gridline's own circuits**,
+  designed corner by corner, with hills, banked and off-camber corners and a figure of eight over a bridge: 6 GP
+  circuits for every car, 4 street circuits for the electric car and 4 GT circuits (for a GT car still to come).
+  The circuit step shows the circuits rated for your car (RATED FOR / ALL).
+- **Track limits like the real rules, and fair**: an off counts only when all four tyres cross the white line *and*
+  you gained time from it. Pushed off, a spin or a stop never counts. In a race the 3rd offence brings the
+  black-and-white flag, then 5 s each; a place gained off the track must be given back within a lap.
+- **The rivals without traction control** no longer spin their rear tyres out of slow hairpins.
+- **Real circuits' terrain**: the ground no longer rises over a road (a retaining wall where it drops instead), and no
+  slope is steeper than 10 %.
+- **Free livery** (garage → Look, the 2026 car): paint zones, add stripes, shapes, text and logos that lie on the
+  body like stickers, spray paint freehand, pick the carbon, exhaust and heat-foil finish, your race number and name.
+- **Rear lights like the 2026 cars**: they flash while harvesting energy (or classic brake lights: Settings → Graphics).
+- **The electric car rebuilt** on a cleaner, smoother model; the 2026 car's cockpit opened up, mirrors in their housings.
+- **Phone wheel**: the Android app, and USB connects by itself.
+- The game keeps the screen awake while you race with the phone wheel.
+- Credits: Settings → Tools; the libraries' and fonts' licences ship with the game (THIRD-PARTY-LICENSES.txt).
+
+The real circuits are not associated with or endorsed by the circuits, Formula One or Formula E.
+
+## In alpha 4 (never published as a download)
 
 - **Practice mode**: pick any stretch of a circuit on the map (or tick corners), then run it again and again, timed,
   against your best run, the ALIEN or LEGEND. One practice screen is the page from the paddock, the pause screen and
@@ -62,6 +85,8 @@ The game isn't code-signed by Apple or Microsoft yet, so your computer warns the
 - No music and no intro / logo screen yet. All sound is the cars, tyres and crowd.
 - The leaderboard only ranks the GP HYBRID car so far, and you can race only its fastest lap's ghost.
 - The electric car has no invented name yet, and attack mode has no button on the phone wheel.
+- The electric car's rivals use one pace on the 14 new circuits (the hybrid's are tuned per circuit).
+- The 4 GT circuits only show with ALL: there's no GT car yet.
 - Phone wheel: the phone and the computer must be on the same Wi-Fi (or USB / Bluetooth), and the phone warns about a
   certificate the first time.
 - The Intel Mac version is built but hasn't been tested on a real Intel Mac.
