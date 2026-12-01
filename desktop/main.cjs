@@ -347,7 +347,11 @@ async function smokeTest(win) {
     const all = shown(); seg.querySelector('[data-v="off"]').click(); await wait(200);
     const own = shown(), count = document.getElementById('contDots').textContent;
     seg.querySelector('[data-v="on"]').click(); await wait(200);
-    return { all, own, count, back: shown() };
+    // RATED FOR <car> / ALL: the street and GT circuits only with ALL for the GP hybrid
+    const rate = document.getElementById('rateSeg'), rated = shown(); rate.querySelector('[data-v="all"]').click(); await wait(200);
+    const unrated = document.querySelectorAll('#circuitList button.unrated:not([hidden])').length, every = shown();
+    rate.querySelector('[data-v="rated"]').click(); await wait(200);
+    return { all, own, count, back: shown(), rated, every, unrated, label: rate.querySelector('[data-v="rated"]').textContent };
   })()`);
   await win.webContents.executeJavaScript(`document.getElementById('raceBack').click()`);
   // start a race: lights take about 5-7 s, so after 9 s the race clock must be running; second screenshot in-race

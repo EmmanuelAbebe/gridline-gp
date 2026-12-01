@@ -1760,6 +1760,21 @@ solo start; `GRIDLINE_SMOKE_GHOST=file` loads that ghost and screenshots `out-gh
   on): circuit step `#realSeg` SHOW / HIDE (start-menu.js shown(); the Continue tile's arrows and count, screens.js
   bindSetup takes a list function); smoke checks it. Next: our own circuits, docs/circuit-design-plan.md.
 
+## Gridline's own circuits (2026-11-30; user: design our own circuits "using FIA and other similar tools and rate each
+## track we create to a car", then the method from research, "don't forget to incorporate 3D features", "implement")
+- docs/circuit-design-plan.md (stages), docs/track-design-method.md (research + the 40 real circuits measured + the method).
+  tools/circuit-design: `designs.mjs` = each circuit as straights (m) and corners [turn °, tightest radius, entry, exit
+  transition m, bank ° (+ banked / − off-camber)] + `hills` [lap fraction, m] (+ `net: 0` = a figure of eight); `gen.mjs`
+  integrates the curvature (clothoid → arc → clothoid); `fit.mjs` closes the loop by nudging angles and straights (seeded
+  hill-climb; parts of the road `clear` 106 m / street 62 m apart: the circuits test's two run-offs + 10 m); `build.mjs` →
+  src/sim/circuits-designed.js (ctrl every ~6 m + height / bank keys); `anatomy.mjs real|invented|designed` = the numbers.
+- 14 circuits (circuits.js `series`): GP 'f1' Vardenne, Kesselberg, Sable Point, Marisport (street walls), Halden Forest,
+  Ostra (figure of eight over a bridge); street 'fe' Old Town, Docklands, Expo Grounds, Riverside; 'gt' Brackenfield, Craig
+  Hollow, Lowmoor, Westmarch. Game `circuit-rating.js`: SERIES (f1 → every car, fe → the electric, gt → GT), ratedFor,
+  offeredIds; circuit step `#rateSeg` RATED FOR <car> / ALL (pref circuitFilter, default rated; unrated rows dimmed in
+  ALL); the Continue tile's arrows the same; another car = the first offered circuit if the current one isn't.
+  elevation.test.js HILLY includes them (no minimum climb). Mock-ups: claude.ai canvas "Gridline circuit designer".
+
 ## Ideas not done yet
 - Online leaderboard with replay validation: `docs/leaderboard-plan.md`. Phase 0 done 2026-10-28: replays
   (`src/sim/replay.js`: the game records the player's quantised inputs + settings changes from lights out; replayRun

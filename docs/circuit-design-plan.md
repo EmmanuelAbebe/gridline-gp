@@ -96,10 +96,12 @@ Each stage is tested and measured. Existing circuits and the physics trace stay 
 - First catalogue: 6 GP hybrid (Grade 1), 4 GP electric (street), 4 GT (Grade 3); mock-ups first, on the claude.ai canvas
   "Gridline circuit designer" (A catalogue, B circuit step rated for your car, C circuit card + grades, D the designer,
   E run-off by simulation).
-- Layouts are splines (user: arcs + straights looked "so rigid"): the designer's handles are corner points; the track's
-  centripetal Catmull-Rom runs through them, a tight corner (< 45 m) gets entry / exit handles close in, long legs curve
-  gently. Concepts: tools/blender/out/circuit-concepts (defs.mjs corners, spline.mjs → splines.json: lengths, tightest
-  radius, closest other road, all built with buildTrack).
+- Layouts are splines (user: arcs + straights looked "so rigid", then "redo the circuits using splines"): each concept is
+  drawn freehand as spline handles (any units, scaled to its target length); the track's centripetal Catmull-Rom runs
+  through them, so every bend sweeps and tightens / opens gradually; chosen handles are "tight spots" (two more handles
+  16–45 m before and after it) for hairpins and chicanes; the start sits mid main straight. Concepts:
+  tools/blender/out/circuit-concepts/v2 (defs.mjs handles, tight.mjs, build.mjs → out.json: lengths, tightest radius
+  12–18 m, closest other road ≥ 72 m, all built with buildTrack). The designer (canvas D) edits handles, not corners.
 
 ## Open decisions (the user's, from before)
 1. **The 40 real circuits:** they are licence-clean (MIT outlines, public-domain or credit-only heights), but their

@@ -412,11 +412,13 @@ export const AI_CAR = Object.freeze({
     // Cantera 44.5 s; 2026-10-23 Ironvale Park 42.8 s, clean at the default)
     // (2026-10-24, the real-physics car: rescanned on the new lines, the most that stays clean with active aero on and off)
     pace: Object.freeze({ default: 1.13, harrow: 1.07, hautvale: 1.07, northfold: 1.07, saltcross: 1.07, cantera: 1.09, marrow: 1.16, monaco: 1.02, monza: 1.07,
-      bahrain: 1.04, barcelona: 1.10, buenosaires: 1.04, cota: 1.07, estoril: 1.07, hockenheim: 1.10, hungaroring: 1.04, indianapolis: 1.04, interlagos: 1.07, istanbul: 1.07, jacarepagua: 1.10, jeddah: 1.07, kyalami: 1.07, losail: 1.07, madring: 1.04, magnycours: 1.07, melbourne: 1.10, mexico: 1.10, miami: 1.04, montreal: 1.07, mugello: 1.10, nurburgring: 1.07, paulricard: 1.04, portimao: 1.04, redbullring: 1.07, sepang: 1.07, shanghai: 1.10, silverstone: 1.07, singapore: 1.07, sochi: 1.07, spa: 1.04, suzuka: 1.07, yasmarina: 1.04, zandvoort: 1.04 }),
+      bahrain: 1.04, barcelona: 1.10, buenosaires: 1.04, cota: 1.07, estoril: 1.07, hockenheim: 1.10, hungaroring: 1.04, indianapolis: 1.04, interlagos: 1.07, istanbul: 1.07, jacarepagua: 1.10, jeddah: 1.07, kyalami: 1.07, losail: 1.07, madring: 1.04, magnycours: 1.07, melbourne: 1.10, mexico: 1.10, miami: 1.04, montreal: 1.07, mugello: 1.10, nurburgring: 1.07, paulricard: 1.04, portimao: 1.04, redbullring: 1.07, sepang: 1.07, shanghai: 1.10, silverstone: 1.07, singapore: 1.07, sochi: 1.07, spa: 1.04, suzuka: 1.07, yasmarina: 1.04, zandvoort: 1.04 ,
+      // (Gridline's own circuits, 2026-11-30: the most that stays clean)
+      docklands: 1.10, expo: 1.10, riverside: 1.10, oldtown: 1.07, ostra: 1.04, kessel: 1.10, marisport: 1.10, sable: 1.07, bracken: 1.04, halden: 1.07, vardenne: 1.07, craig: 1.10, lowmoor: 1.04, westmarch: 1.07 }),
     // with no ABS / traction control (the player's assists, createRace aiAssists; 2026-10-24): where it differs, the most
     // that stays clean with active aero on and off (Saltcross cut corners at 1.14)
     paceOff: Object.freeze({ default: 1.10, hautvale: 1.01, cantera: 1.04, saltcross: 1.02, marrow: 1.14, northfold: 1.07, monaco: 1.02, monza: 1.07,
-      bahrain: 1.04, madring: 1.02, buenosaires: 1.07, cota: 1.04, losail: 1.07, magnycours: 1.07, miami: 1.07, nurburgring: 1.04, paulricard: 1.07, portimao: 1.07, sepang: 1.05, shanghai: 1.02, silverstone: 1.07, suzuka: 1.04, yasmarina: 1.04, zandvoort: 1.07 }),
+      bahrain: 1.04, madring: 1.02, buenosaires: 1.07, cota: 1.04, losail: 1.07, magnycours: 1.07, miami: 1.07, nurburgring: 1.04, paulricard: 1.07, portimao: 1.07, sepang: 1.05, shanghai: 1.02, silverstone: 1.07, suzuka: 1.04, yasmarina: 1.04, zandvoort: 1.07, bracken: 1.07, vardenne: 1.07 }),
   }),
   lines: Object.freeze({ racing: RACING_LINES, alien: ALIEN_LINES }),
   // defending (driving.js racecraft): only into corners whose apex is slower than this (m/s) on its line; the F1 into any

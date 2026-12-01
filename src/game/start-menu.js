@@ -15,6 +15,7 @@ import { RACE_SETUP } from './config.js';
 import { $ } from './util.js';
 import { OUTLINES } from './circuit-outlines.js';
 import { playerClass, classUi, allClasses, classRows } from './car-class.js';
+import { ratedFor, offeredIds } from './circuit-rating.js';
 
 // the race rules on step 3 (the choices are RACE_SETUP's, the same as Settings → Driving)
 const RULES = [['fuel', 'Fuel use', 'How long a tank lasts'], ['tyres', 'Tyre wear', 'Worn tyres lose grip'], ['damage', 'Damage', 'Wings and floor from contact'],
@@ -31,7 +32,8 @@ export function createStartMenu(ctx) {
   const CONT_DOTS_MAX = 14;
   let page = null, step = 0, compare = false;    // page: null = home, 'race' | 'trial' | 'board'; compare: the CAR step's
   // the circuits on offer: every one, or with Real circuits HIDE (prefs.realCircuits) only Gridline's own
-  const allIds = Object.keys(SIM.CIRCUITS), shown = () => allIds.filter(id => ctx.game.prefs.realCircuits !== false || !SIM.CIRCUITS[id].real);
+  // (and with RATED FOR <car> only the circuits rated for your car: circuit-rating.js)
+  const allIds = Object.keys(SIM.CIRCUITS), shown = () => offeredIds(SIM.CIRCUITS, playerClass().id, ctx.game.prefs);
 
   // ---- the circuit list (step 1) and the rules (step 3): built once ----
   const circList = $('circuitList');
@@ -56,12 +58,14 @@ export function createStartMenu(ctx) {
     const U = classUi(cls), b = el('button'); b.type = 'button'; b.dataset.id = cls.id; b.setAttribute('role', 'radio');
     const words = el('span'); words.append(el('b', '', U.name), el('small', '', U.tag));
     b.append(svgIcon(U.icon), words);
-    b.onclick = () => { ctx.pickClass(cls.id); refresh(); };
+    b.onclick = () => pickCar(cls.id);
     carList.append(b);
     const t = el('button', '', U.name); t.type = 'button'; t.dataset.id = cls.id;
-    t.onclick = () => { ctx.pickClass(cls.id); refresh(); };
+    t.onclick = () => pickCar(cls.id);
     trialCar.append(t);
   }
+  // another car: a circuit not rated for it (RATED FOR shown) gives way to the first that is
+  function pickCar(id) { ctx.pickClass(id); if (!shown().includes(ctx.track().id)) ctx.switchTrack(shown()[0]); refresh(); }
   let shownMap = null;
   const ruleRows = $('ruleRows'), ruleText = {};
   // (a class with attack mode: the Overtake setting turns that on: SIM raceAero)
@@ -131,7 +135,14 @@ export function createStartMenu(ctx) {
     $('raceMapSvg').setAttribute('aria-label', `Map of ${name}`);
     $('raceMapStart').setAttribute('x', O.start[0] - 1.2); $('raceMapStart').setAttribute('y', O.start[1] - 3.5);
     const real = ctx.game.prefs.realCircuits !== false;
-    for (const b of circList.children) { b.setAttribute('aria-checked', String(b.dataset.id === T.id)); b.hidden = !real && SIM.CIRCUITS[b.dataset.id].real; }
+    const offered = shown(), carId = playerClass().id;
+    for (const b of circList.children) {
+      const c = SIM.CIRCUITS[b.dataset.id], ok = ratedFor(c, carId);
+      b.setAttribute('aria-checked', String(b.dataset.id === T.id)); b.hidden = !offered.includes(b.dataset.id);
+      b.classList.toggle('unrated', !ok); b.querySelector('small').textContent = (ok ? '' : 'not rated · ') + OUTLINES[b.dataset.id].km.toFixed(2) + ' km';
+    }
+    const all = ctx.game.prefs.circuitFilter === 'all';
+    for (const b of $('rateSeg').children) { b.setAttribute('aria-pressed', String((b.dataset.v === 'all') === all)); if (b.dataset.v === 'rated') b.textContent = 'RATED FOR ' + classUi(playerClass()).name; }
     for (const b of $('realSeg').children) b.setAttribute('aria-pressed', String((b.dataset.v === 'on') === real));
     // step 4: the rules
     for (const [key, [name, small]] of Object.entries(ruleText)) [name.textContent, small.textContent] = ruleWords(key, playerClass());
@@ -215,6 +226,12 @@ export function createStartMenu(ctx) {
     if (!on && SIM.CIRCUITS[ctx.track().id].real) ctx.switchTrack(shown()[0]); else refresh();
   }
   for (const b of $('realSeg').children) b.onclick = () => realCircuits(b.dataset.v === 'on');
+  // RATED FOR <car> / ALL: a circuit not rated for your car leaves the list (ALL: shown, marked)
+  function circuitFilter(v) {
+    ctx.setPref('circuitFilter', v); shownMap = null;
+    if (!shown().includes(ctx.track().id)) ctx.switchTrack(shown()[0]); else refresh();
+  }
+  for (const b of $('rateSeg').children) b.onclick = () => circuitFilter(b.dataset.v);
   // B / Escape: a step back, a page back home
   function back() {
     if (page === 'race' && step > 0) { goStep(step - 1); return true; }

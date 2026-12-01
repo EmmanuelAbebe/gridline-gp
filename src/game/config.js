@@ -173,6 +173,7 @@ export const PREFS = Object.freeze({
     rearLights: 'real',  // the cars' rear lights (car-glb.js REAR_LIGHTS): real (energy / limiter) / realBrake (+ hard braking) / brake (brake lights)
     garageDriver: false, // the driver sitting in the garage's car (the Look tab's Driver row; races always have one)
     lightLook: 'led',    // their look: led (LED dots, a tight halo) / ledLight (+ the two nearest light the car and road: Quality only)
+    circuitFilter: 'rated', // the circuit pickers: 'rated' = only circuits rated for your car (circuit-rating.js), 'all'
     realCircuits: true,  // the real-world circuits (circuits.js real: true) in the circuit pickers; off = only Gridline's own
     pauseOnBlur: true,
     updateCheck: true,   // the start menu says when a newer version is on GitHub (desktop app only; desktop/update-check.cjs)   // the race pauses when the game window loses focus (alt-tab) or is hidden
@@ -181,7 +182,7 @@ export const PREFS = Object.freeze({
     phoneAuto: false,    // start the phone wheel with the game
   },
   // text prefs with a fixed set of values (others keep any string)
-  options: { phoneLink: ['wifi', 'bluetooth', 'usb'], racingLine: ['full', 'braking', 'off'], speedSteer: ['on', 'off'], padAssist: ['off', 'loose', 'balanced', 'stable'], rearLights: ['real', 'realBrake', 'brake'], lightLook: ['led', 'ledLight'] },
+  options: { phoneLink: ['wifi', 'bluetooth', 'usb'], racingLine: ['full', 'braking', 'off'], speedSteer: ['on', 'off'], padAssist: ['off', 'loose', 'balanced', 'stable'], rearLights: ['real', 'realBrake', 'brake'], circuitFilter: ['rated', 'all'], lightLook: ['led', 'ledLight'] },
   smoothingRate: 40,     // smoothing level n: the steering moves at most 40/n of full lock per second
   limits: { smoothing: [0, 10, 1], deadZone: [0, 20, 0.5], range: [40, 100, 5], curve: [1, 3, 0.1], calm: [0, 100, 10], pedalDeadZone: [0, 20, 1], brakeForce: [50, 100, 1], volume: [0, 100, 5],
     engineVol: [0, 150, 5], fxVol: [0, 150, 5], ambVol: [0, 150, 5], shake: [0, 150, 10] },

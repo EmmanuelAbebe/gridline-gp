@@ -330,6 +330,8 @@ table.res small{color:var(--muted);font-weight:500}
 .mn-circlist{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
 .mn-circlist button{display:flex;align-items:center;gap:12px;padding:4px 12px;min-height:46px;background:#12161c;border:2px solid #1e242d;border-radius:3px;text-align:left}
 .mn-circlist button:hover{border-color:#5b6470}
+.mn-circlist button.unrated{opacity:.55}
+.mn-circlist button.unrated small{color:#ff8a7a}
 .mn-circlist button[aria-checked="true"]{border-color:var(--amber);background:#1a1f27}
 .mn-circlist svg{width:54px;height:32px;flex:none}
 .mn-circlist path{fill:none;stroke:#c4c9cf;stroke-width:5;stroke-linejoin:round}

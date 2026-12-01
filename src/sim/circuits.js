@@ -60,6 +60,7 @@ export function course(poly, arcStep = 12, straightStep = 120, bankRamp = 70) {
 }
 
 import { REAL_OUTLINES } from './circuits-real.js';
+import { DESIGNED } from './circuits-designed.js';
 
 export const CIRCUITS = Object.freeze({
   elkmoor: {
@@ -165,6 +166,80 @@ export const CIRCUITS = Object.freeze({
       [-560, 0, 60],                                       // a fast left onto the front straight
     ]),
     blurb: 'Built where an oval once stood: two long straights to draft on, a twisty infield and a hairpin at the end of the back straight.',
+  },
+  // Gridline's own circuits (2026-11-30; user: design our own to the FIA's rules, graded per car; docs/circuit-design-plan.md,
+  // docs/track-design-method.md): built corner by corner (tools/circuit-design: designs.mjs -> circuits-designed.js), with
+  // hills, banking and one figure of eight. `series` = the cars it is made for: 'f1' (Grade 1: also the electric and GT cars),
+  // 'fe' (street, the electric car), 'gt' (Grade 3, GT cars); start-menu.js shows the ones rated for your car.
+  vardenne: {
+    name: 'Vardenne', series: 'f1', theme: 'downs', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.vardenne,
+    blurb: 'Fast parkland: a heavy stop at turn 1, a banked fast right, quick esses, then the longest straight into a hairpin and a double-apex left.',
+  },
+  kessel: {
+    name: 'Kesselberg', series: 'f1', theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.kessel,
+    blurb: 'Down into a 55 m valley through esses, a banked compression at the bottom, an off-camber left, then the long climb to a hairpin on the crest.',
+  },
+  sable: {
+    name: 'Sable Point', series: 'f1', theme: 'moor', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.sable,
+    blurb: 'Desert stop-and-go: long straights into heavy stops, a quick chicane and a banked last corner onto the straight.',
+  },
+  marisport: {
+    name: 'Marisport', series: 'f1', theme: 'harbour', halfWidth: 7, style: 'street', landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.marisport,
+    blurb: 'Night harbour between walls: right angles round the docks, a fast sweep along the front, a flyover crest and a hairpin at the end of the quay.',
+  },
+  halden: {
+    name: 'Halden Forest', series: 'f1', theme: 'forest', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.halden,
+    blurb: 'Old-school and fast: a 40 m climb through sweeping esses, two banked corners and a long run downhill into a stop.',
+  },
+  ostra: {
+    name: 'Ostra', series: 'f1', theme: 'woods', halfWidth: 7.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.ostra,
+    blurb: 'A technical figure of eight: the lap crosses itself on a bridge, with an off-camber left and tight corners linked by short straights.',
+  },
+  oldtown: {
+    name: 'Old Town', series: 'fe', theme: 'harbour', halfWidth: 6, style: 'street', landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.oldtown,
+    blurb: 'Up and down a cobbled hill town between walls: right angles, a chicane and a hairpin at the top of the square.',
+  },
+  docklands: {
+    name: 'Docklands', series: 'fe', theme: 'harbour', halfWidth: 6, style: 'street', landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.docklands,
+    blurb: 'Warehouses and quays: square corners, a hairpin at the end of the wharf and a hump over the swing bridge.',
+  },
+  expo: {
+    name: 'Expo Grounds', series: 'fe', theme: 'harbour', halfWidth: 6, style: 'street', landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.expo,
+    blurb: 'Round the exhibition halls: a banked car-park hairpin, a chicane between the halls and a tight last sector.',
+  },
+  riverside: {
+    name: 'Riverside', series: 'fe', theme: 'harbour', halfWidth: 6, style: 'street', landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.riverside,
+    blurb: 'Along the embankment and back: an underpass dip, a chicane by the river and a hairpin at the bridge.',
+  },
+  bracken: {
+    name: 'Brackenfield', series: 'gt', theme: 'downs', halfWidth: 6.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.bracken,
+    blurb: 'A club classic with gravel traps: a banked bowl, rolling hills and a hairpin at the end of the back straight.',
+  },
+  craig: {
+    name: 'Craig Hollow', series: 'gt', theme: 'woods', halfWidth: 6.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.craig,
+    blurb: 'On a hillside: a 42 m climb, an off-camber left, a corkscrew drop into a banked compression and a blind crest.',
+  },
+  lowmoor: {
+    name: 'Lowmoor', series: 'gt', theme: 'moor', halfWidth: 6.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.lowmoor,
+    blurb: 'An old airfield: down the runway into a banked hangar hairpin, a chicane and fast corners across the apron.',
+  },
+  westmarch: {
+    name: 'Westmarch', series: 'gt', theme: 'downs', halfWidth: 6.5, landmarks: { gantry: 2, grandstand: -103, pits: -82 },
+    ...DESIGNED.westmarch,
+    blurb: 'An endurance lap: two long straights, fast sweepers, a banked right and a short hill section.',
   },
   // Real circuits (2026-11-16; user: "use real names, start with the pilot of three", "if the circuits have 3D features such
   // as hills and valleys keep them as is"; 2026-11-18: "the standard 12 meter minimum and above for width", "no licensing

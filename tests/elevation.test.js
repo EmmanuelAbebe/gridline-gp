@@ -7,7 +7,7 @@ import { course } from '../src/sim/circuits.js';
 import { createGround } from '../src/game/ground.js';
 import { DT } from './helpers.js';
 
-const HILLY = ['hautvale', 'saltcross', 'cantera'];
+const HILLY = ['hautvale', 'saltcross', 'cantera', ...Object.keys(S.CIRCUITS).filter(id => S.CIRCUITS[id].series)];   // (+ Gridline's own designed circuits, 2026-11-30)
 // a small banked oval (no circuit has banking since Ironvale's oval went, 2026-10-23; the physics stays)
 const OVAL = { name: 'Test oval', id: 'oval', ...course([[0, 0, 0, 5], [300, 0, 90, 5, 20], [300, 260, 90, 5, 20], [-300, 260, 90, 5, 20], [-300, 0, 90, 5, 20]]) };
 
@@ -20,7 +20,8 @@ test('flat circuits have no elevation; hilly ones have smooth profiles that clos
     for (let i = 0; i < N; i++) { const j = (i + 1) % N; jump = Math.max(jump, Math.abs(E.Y[j] - E.Y[i])); slope = Math.max(slope, Math.abs(E.SX[i])); }
     assert.ok(jump < 0.5, `${id}: height steps ${jump.toFixed(2)} m per sample`);
     assert.ok(slope < 0.2, `${id}: steepest ${(slope * 100).toFixed(1)}%`);
-    assert.ok(E.hi - E.lo > 20, `${id}: ${(E.hi - E.lo).toFixed(1)} m of climb`);
+    // (the designed circuits: some only gently undulating, a bridge hump or banking: no minimum climb)
+    if (!S.CIRCUITS[id].series) assert.ok(E.hi - E.lo > 20, `${id}: ${(E.hi - E.lo).toFixed(1)} m of climb`);
   }
   // course(): every vertex's height, the bank signed by the corner's direction (a right turn rises toward its left)
   const { heights } = course([[0, 0, 0, 5], [200, 0, 40, 7, 10], [200, 200, 40, 9], [0, 200, 40, 9]]);

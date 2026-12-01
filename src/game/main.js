@@ -66,6 +66,7 @@ import { createTyreMarks } from './tyre-marks.js';
 import { Garage, compoundLabel } from './garage.js';
 import { loadGarage, loadRecords, recordLap, playerSpec, playerDriver, pitPlanOf, garageClass, switchClass } from './garage-store.js';
 import { playerClass, setPlayerClass, phoneCar } from './car-class.js';
+import { offeredIds } from './circuit-rating.js';
 import { loadModels } from './models.js';
 
 const { EV } = SIM;
@@ -748,7 +749,7 @@ function saveSetup() {
   describeRecord();                 // (your record and the time trial's ghost list: the type, circuit or active aero changed)
   menu?.refresh();
 }
-const renderSetup = Screens.bindSetup(game.setup, SIM.DRIVERS.length, () => Object.values(SIM.CIRCUITS).filter(c => game.prefs.realCircuits !== false || !c.real), saveSetup);
+const renderSetup = Screens.bindSetup(game.setup, SIM.DRIVERS.length, () => offeredIds(SIM.CIRCUITS, playerClass().id, game.prefs).map(id => SIM.CIRCUITS[id]), saveSetup);
 
 // ---- per-frame ----
 // Gear and rev lights (0..1, all lit at the shift point) from the car's drivetrain.
