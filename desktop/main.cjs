@@ -145,6 +145,17 @@ async function smokeTest(win) {
     quitElsewhere: [...document.querySelectorAll('[data-quit]')].filter(b => !b.closest('#mnHome')).length,
     hudButtons: [...document.querySelectorAll('#hudBtns > *')].map(b => b.id) })`);
   smokeInfo = info;
+  // until the race runs again, pressing RESUME again while it is still paused (on CI's software rendering a click right after
+  // closing Settings can land before the pause menu is back)
+  const resumed = async () => {
+    for (let i = 0; i < 50; i++) {
+      await new Promise(r => setTimeout(r, 200));
+      const f = await win.webContents.executeJavaScript(`gridlineDebug.flow()`);
+      if (!f.paused) return f;
+      await win.webContents.executeJavaScript(`document.getElementById('resumeBtn')?.click()`);
+    }
+    return null;
+  };
   fs.writeFileSync(smokeOut, (await capture(win)).toPNG());
   // the garage: open, drag the view round (a real mouse drag), paint it red, Setup tab with its numbers, an open mod
   // (MODIFIED), mods reset, Done back to the start menu
@@ -485,6 +496,7 @@ async function smokeTest(win) {
       if (d.getCfg) ws.send(JSON.stringify({ cfg: { buttons: [{ label: 'BOX', bind: 'X', side: 'pit' }, { label: 'DRS', bind: 'UP', side: 'race' }] }, scr: { w: 844, h: 390 } }));
       if (d.setLayout) sentLayout = d.setLayout; });
     await win.webContents.executeJavaScript(`document.getElementById('setClose').click(); document.getElementById('resumeBtn').click()`);
+    await resumed();
     clearInterval(feed);
     const steerHard = setInterval(() => ws.send(JSON.stringify({ s: 1, g: 1, b: 0, k: 0 })), 16);
     await new Promise(r => setTimeout(r, 1500));
@@ -524,7 +536,7 @@ async function smokeTest(win) {
     fs.writeFileSync(smokeOut.replace(/(\.png)?$/, '-buttons.png'), (await capture(win)).toPNG());
     await win.webContents.executeJavaScript(`[...document.querySelectorAll('#setBody button')].find(b => b.textContent === 'Reset to default').click();
       document.getElementById('setClose').click(); document.getElementById('resumeBtn').click()`);
-    await new Promise(r => setTimeout(r, 200));
+    await resumed();
     // the race wheel's map row: a tap on ATTACK (2) switches the ECU to MANUAL and picks it (phone e / eq)
     const ecuFeed = setInterval(() => ws.send(JSON.stringify({ s: 0, g: 0, b: 0, k: 0, e: 2, eq: 4242 })), 16);
     // (CI's software rendering runs the sim slowly: wait until it took the map, up to 5 s)
@@ -714,6 +726,7 @@ async function smokeTest(win) {
   // (GRIDLINE_SMOKE_LAP=1: the AI drives your car two full laps, then the sector panel and the analysis of those laps)
   if (process.env.GRIDLINE_SMOKE_LAP) {
     await win.webContents.executeJavaScript(`document.getElementById('resumeBtn').click(); gridlineDebug.autopilot(1)`);
+    await resumed();
     for (let i = 0; i < 400 && (await win.webContents.executeJavaScript(`gridlineDebug.playerState().lap`)) < 3; i++) await new Promise(r => setTimeout(r, 500));
     await new Promise(r => setTimeout(r, 9000));
     fs.writeFileSync(smokeOut.replace(/(\.png)?$/, '-sectors-lap.png'), (await capture(win)).toPNG());
