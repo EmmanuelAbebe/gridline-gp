@@ -8,7 +8,9 @@ import { thirdParty } from '../tools/third-party.mjs';
 import { SIM } from '../src/sim/index.js';
 
 test('THIRD-PARTY-LICENSES.txt is current and the installers ship it with CREDITS.md and LICENSE', () => {
-  assert.equal(readFileSync(new URL('../THIRD-PARTY-LICENSES.txt', import.meta.url), 'utf8'), thirdParty(), 'run npm run third-party');
+  // (line endings ignored: a Windows checkout has CRLF, and so do the licence files read from node_modules there)
+  const lf = t => t.replace(/\r\n/g, '\n');
+  assert.equal(lf(readFileSync(new URL('../THIRD-PARTY-LICENSES.txt', import.meta.url), 'utf8')), lf(thirdParty()), 'run npm run third-party');
   const files = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).build.files;
   for (const f of ['CREDITS.md', 'THIRD-PARTY-LICENSES.txt', 'LICENSE']) assert.ok(files.includes(f), f);
 });
