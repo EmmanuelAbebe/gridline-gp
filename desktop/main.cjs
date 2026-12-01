@@ -127,11 +127,13 @@ async function capture(win) {
   }
 }
 
+let smokeInfo = null;
 async function smokeTest(win) {
   const errors = [];
   // fail fast with a report rather than hang (a CI machine has no one to close it): any error in a step, or 15 minutes
   // (8 until 2026-11-12: Windows' software rendering on CI ran out of time; practice mode added a minute more)
-  const bail = why => { console.log(JSON.stringify({ smokeFailed: String(why && why.stack || why), errors })); app.exit(1); };
+  // (`done`: the steps' results so far, so a failure says where it stopped)
+  const bail = why => { console.log(JSON.stringify({ smokeFailed: String(why && why.stack || why), errors, done: smokeInfo && Object.keys(smokeInfo) })); app.exit(1); };
   process.on('unhandledRejection', bail);
   setTimeout(() => bail('timed out after 15 minutes'), 15 * 60000).unref();
   win.webContents.on('console-message', (_e, level, message) => { if (level >= 3) errors.push(message); });
@@ -142,6 +144,7 @@ async function smokeTest(win) {
     quitButtons: [...document.querySelectorAll('[data-quit]')].filter(b => !b.hidden).length,
     quitElsewhere: [...document.querySelectorAll('[data-quit]')].filter(b => !b.closest('#mnHome')).length,
     hudButtons: [...document.querySelectorAll('#hudBtns > *')].map(b => b.id) })`);
+  smokeInfo = info;
   fs.writeFileSync(smokeOut, (await capture(win)).toPNG());
   // the garage: open, drag the view round (a real mouse drag), paint it red, Setup tab with its numbers, an open mod
   // (MODIFIED), mods reset, Done back to the start menu
@@ -428,8 +431,9 @@ async function smokeTest(win) {
     panel: !document.getElementById('dmgPanel').hidden, rows: document.getElementById('dmgList').textContent, fresh: !!document.querySelector('#dmgList em'),
     total: document.getElementById('dmgTotal').textContent, advice: document.getElementById('dmgDo').textContent })`);
   info.damage = { set: await win.webContents.executeJavaScript(`gridlineDebug.damage({ wing: 0.4, floor: 0.12 }, 'wing')`) };
-  await new Promise(r => setTimeout(r, 400));
-  info.damage.hit = await dmgState();
+  // (polled: on CI's software rendering a frame can take most of a second)
+  for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 200)); info.damage.hit = await dmgState(); if (info.damage.hit.card && info.damage.hit.fresh) break; }
+  info.damage.flow = await win.webContents.executeJavaScript(`gridlineDebug.flow()`);
   fs.writeFileSync(smokeOut.replace(/(\.png)?$/, '-damage-hit.png'), (await capture(win)).toPNG());
   await new Promise(r => setTimeout(r, 4300));
   info.damage.after = await dmgState();
@@ -437,8 +441,11 @@ async function smokeTest(win) {
   // the brake bias on the wheel (] = forward 0.5 %): the HUD's BB line, amber once moved
   info.bias = { before: await win.webContents.executeJavaScript(`document.getElementById('bbNum').textContent`) };
   await win.webContents.executeJavaScript(`dispatchEvent(new KeyboardEvent('keydown', { code: 'BracketRight', key: ']' })); dispatchEvent(new KeyboardEvent('keyup', { code: 'BracketRight', key: ']' }))`);
-  await new Promise(r => setTimeout(r, 300));
-  Object.assign(info.bias, await win.webContents.executeJavaScript(`({ after: document.getElementById('bbNum').textContent, moved: document.getElementById('bbNum').classList.contains('moved') })`));
+  for (let i = 0; i < 25 && !info.bias.moved; i++) {
+    await new Promise(r => setTimeout(r, 200));
+    Object.assign(info.bias, await win.webContents.executeJavaScript(`({ after: document.getElementById('bbNum').textContent, moved: document.getElementById('bbNum').classList.contains('moved') })`));
+  }
+  info.bias.flow = await win.webContents.executeJavaScript(`gridlineDebug.flow()`);
   fs.writeFileSync(smokeOut.replace(/(\.png)?$/, '-bias.png'), (await capture(win)).toPNG());
   await win.webContents.executeJavaScript(`document.getElementById('pauseBtn').click()`);
   // the pause menu's pit box (screenshot): the compound on the car, the damage with its repairs, the next stop's plan
@@ -517,7 +524,8 @@ async function smokeTest(win) {
     const ecuFeed = setInterval(() => ws.send(JSON.stringify({ s: 0, g: 0, b: 0, k: 0, e: 2, eq: 4242 })), 16);
     // (CI's software rendering runs the sim slowly: wait until it took the map, up to 5 s)
     let ecu = null;
-    for (let i = 0; i < 25; i++) { await new Promise(r => setTimeout(r, 200)); ecu = await win.webContents.executeJavaScript(`gridlineDebug.playerState()`); if (i >= 1 && ecu?.ecuMode === 'manual' && ecu?.ecuMap === 2) break; }
+    for (let i = 0; i < 50; i++) { await new Promise(r => setTimeout(r, 200)); ecu = await win.webContents.executeJavaScript(`gridlineDebug.playerState()`); if (i >= 1 && ecu?.ecuMode === 'manual' && ecu?.ecuMap === 2) break; }
+    const ecuFlow = await win.webContents.executeJavaScript(`gridlineDebug.flow()`);
     clearInterval(ecuFeed);
     await win.webContents.executeJavaScript(`document.getElementById('pauseBtn').click(); document.getElementById('pauseSettingsBtn').click();
       [...document.querySelectorAll('#setTabs button')].find(b => b.textContent === 'Controller').click()`);
@@ -529,8 +537,12 @@ async function smokeTest(win) {
       await new Promise(r => setTimeout(r, 100));
       designFrame = win.webContents.mainFrame.framesInSubtree.find(f => f.url.includes('designer'));
     }
-    await new Promise(r => setTimeout(r, 800));
-    const designBoxes = designFrame ? await designFrame.executeJavaScript(`document.querySelectorAll('.ed-box').length`) : 0;
+    // (polled: the phone page in the frame can take seconds to draw its layout on CI's software rendering)
+    let designBoxes = 0;
+    for (let k = 0; k < 50 && designFrame && designBoxes < 8; k++) {
+      await new Promise(r => setTimeout(r, 200));
+      designBoxes = await designFrame.executeJavaScript(`document.querySelectorAll('.ed-box').length`);
+    }
     fs.writeFileSync(smokeOut.replace(/(\.png)?$/, '-phone-design.png'), (await capture(win)).toPNG());
     if (designFrame) await designFrame.executeJavaScript(`[...document.querySelectorAll('.ed-tools button')].find(b => b.textContent === 'DONE').click()`);
     await new Promise(r => setTimeout(r, 500));
@@ -546,15 +558,15 @@ async function smokeTest(win) {
       aw.send(JSON.stringify({ t: st.code }));
       for (let i = 0; i < 20 && !got.some(m => m.paired); i++) await new Promise(r => setTimeout(r, 50));
       const feedApp = setInterval(() => aw.send(JSON.stringify({ s: -0.4, g: 0, b: 0, k: 0 })), 16);
-      await new Promise(r => setTimeout(r, 500));
-      const seenApp = await win.webContents.executeJavaScript(`gridlineDebug.input()`);
+      let seenApp = null;
+      for (let i = 0; i < 25 && !(seenApp?.steer < -0.2); i++) { await new Promise(r => setTimeout(r, 200)); seenApp = await win.webContents.executeJavaScript(`gridlineDebug.input()`); }
       clearInterval(feedApp); aw.close();
       await new Promise(r => setTimeout(r, 300));
       return { paired: !!got.find(m => m.paired)?.paired, code: st.code, steer: seenApp.steer, kind: seenApp.kind };
     })();
     await win.webContents.executeJavaScript(`[...document.querySelectorAll('#setBody button')].find(b => b.textContent === 'Stop').click()`);
     await new Promise(r => setTimeout(r, 400));
-    return { link: st.link, port: st.port, qr: st.qr.startsWith('<svg'), seen, releasedSteer: after.steer, stopped: !phone.status().running, app: appPhone, away: { ...awayShown, back: awayBack }, buttons: { live: buttonsLive, bound: buttonsBound }, ecu: { mode: ecu?.ecuMode, map: ecu?.ecuMap }, assist: { preset: assisted?.padAssist, steer: assisted?.steer, kmh: assisted?.kmh }, design,
+    return { link: st.link, port: st.port, qr: st.qr.startsWith('<svg'), seen, releasedSteer: after.steer, stopped: !phone.status().running, app: appPhone, away: { ...awayShown, back: awayBack }, buttons: { live: buttonsLive, bound: buttonsBound }, ecu: { mode: ecu?.ecuMode, map: ecu?.ecuMap, flow: ecuFlow }, assist: { preset: assisted?.padAssist, steer: assisted?.steer, kmh: assisted?.kmh }, design,
       feedback: { messages: fx.length, felt: [...new Set(fx.flatMap(f => Object.keys(f).filter(k => k !== 'kh' && f[k] > 0)))], endsAtZero: !!fx.length && !fx.at(-1).k && !fx.at(-1).o && !fx.at(-1).s } };
   })();
   // the race so far (the phone's full lock and gas, pauses, settings opened) driven again from its replay: the same car

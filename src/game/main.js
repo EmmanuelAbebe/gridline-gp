@@ -906,6 +906,8 @@ if (window.gridlineDebug) {
   // the car class you race, as the menus' pickers do (saved; from the next race): carClass('fe')
   D.carClass = id => pickClass(id);
   D.raceClass = () => game.race?.carClass.id ?? null;               // the class of the race in progress
+  // where the race flow is (the smoke test's report when a step finds the race not running)
+  D.flow = () => ({ phase: game.phase, paused: game.paused, racing: racing(), finished: !!game.player?.finished, lap: game.player?.lap, t: game.race ? +game.race.t.toFixed(1) : null });
   // attack mode on now for `s` seconds (Formula E; HUD screenshots)
   D.attack = (s = 60) => { const c = game.player; if (!c || !game.race?.attack) return null; Object.assign(c, { attackOn: true, attackArmed: false, attackLeft: s, awd: true }); return s; };
   for (const k of ['pitNow', 'crash', 'attack']) { const f = D[k]; D[k] = (...a) => { game.replayRec?.taint('debug ' + k); return f(...a); }; }
