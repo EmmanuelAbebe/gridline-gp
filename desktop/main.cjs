@@ -482,8 +482,16 @@ async function smokeTest(win) {
   info.phone = await (async () => {
     const st = phone.status(), url = new URL(st.url);
     if (!st.running) return { error: st.error || 'not running' };
-    const WebSocket = require('ws'), ws = new WebSocket(`wss://127.0.0.1:${st.port}/ws?t=${url.searchParams.get('t')}`, { rejectUnauthorized: false });
-    await new Promise((r, j) => { ws.on('open', r); ws.on('error', j); });
+    const WebSocket = require('ws');
+    // (connect, retried for up to 10 s as a phone would: on CI's slow Windows the server can still reset the first tries)
+    const connect = async (addr, opts) => {
+      for (let k = 0; ; k++) {
+        const c = new WebSocket(addr, opts);
+        try { await new Promise((r, j) => { c.once('open', r); c.once('error', j); }); c.on('error', () => {}); return c; }
+        catch (e) { c.terminate(); if (k >= 19) throw e; await new Promise(r => setTimeout(r, 500)); }
+      }
+    };
+    const ws = await connect(`wss://127.0.0.1:${st.port}/ws?t=${url.searchParams.get('t')}`, { rejectUnauthorized: false });
     const feed = setInterval(() => ws.send(JSON.stringify({ s: 0.6, g: 1, b: 0, k: 0 })), 16);
     await new Promise(r => setTimeout(r, 600));
     const seen = await win.webContents.executeJavaScript(`({ ...gridlineDebug.input(), state: document.querySelector('.dev-state').textContent,
@@ -569,9 +577,8 @@ async function smokeTest(win) {
     const after = await win.webContents.executeJavaScript(`gridlineDebug.input()`);
     // the phone-wheel app (phone-wheel/app): plain ws:// on the app port, the short pairing code first, then it steers
     const appPhone = await (async () => {
-      const aw = new WebSocket(`ws://127.0.0.1:${st.wsPort}/app`), got = [];
+      const aw = await connect(`ws://127.0.0.1:${st.wsPort}/app`), got = [];
       aw.on('message', m => got.push(JSON.parse(m)));
-      await new Promise((r, j) => { aw.on('open', r); aw.on('error', j); });
       aw.send(JSON.stringify({ t: st.code }));
       for (let i = 0; i < 20 && !got.some(m => m.paired); i++) await new Promise(r => setTimeout(r, 50));
       const feedApp = setInterval(() => aw.send(JSON.stringify({ s: -0.4, g: 0, b: 0, k: 0 })), 16);
